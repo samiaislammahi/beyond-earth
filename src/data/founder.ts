@@ -5,8 +5,8 @@ export const FOUNDER_CONTENT = {
     "Textile Engineering Student | Aspiring Aerospace & Materials Scientist",
   email: "samiaislam6770@gmail.com",
   phone: "01315014430",
-  linkedinUrl: "https://www.linkedin.com/in/samia-islam",
-  linkedinHandle: "linkedin.com/in/samia-islam",
+  linkedinUrl: "https://www.linkedin.com/in/samia-islam-59900b38a",
+  linkedinHandle: "linkedin.com/in/samia-islam-59900b38a",
   location: "Bangladesh",
   bioParagraphs: [
     "I am Samia Islam Mahi, a Textile Engineering student from Bangladesh with an academic background in Wet Process Engineering. I am passionate about exploring the intersection of textile science, advanced materials, and aerospace technology.",

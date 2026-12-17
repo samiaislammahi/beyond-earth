@@ -154,7 +154,7 @@ describe("Content integrity and strict rules", () => {
     expect(FOUNDER_CONTENT.email).toBe("samiaislam6770@gmail.com");
     expect(FOUNDER_CONTENT.phone).toBe("01315014430");
     expect(FOUNDER_CONTENT.linkedinUrl).toBe(
-      "https://www.linkedin.com/in/samia-islam"
+      "https://www.linkedin.com/in/samia-islam-59900b38a"
     );
     expect(
       QUIZ_QUESTIONS.some((q) => q.category === "Scientific Challenges")
