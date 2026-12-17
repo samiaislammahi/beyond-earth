@@ -215,9 +215,11 @@ function AuthFormInner() {
             <form onSubmit={handleSubmit} className="space-y-4">
               {mode === "signup" && (
                 <>
-                  <label className="block space-y-1 text-xs text-[#94A3B8]">
+                  <label htmlFor="auth-full-name" className="block space-y-1 text-xs text-[#94A3B8]">
                     <span>Full Name *</span>
                     <input
+                      id="auth-full-name"
+                      name="fullName"
                       type="text"
                       required
                       value={fullName}
@@ -226,9 +228,11 @@ function AuthFormInner() {
                       className="w-full rounded-xl border border-[#3B82F6]/30 bg-[#050B18] px-3.5 py-2.5 text-sm text-[#F1F5F9]"
                     />
                   </label>
-                  <label className="block space-y-1 text-xs text-[#94A3B8]">
+                  <label htmlFor="auth-institution" className="block space-y-1 text-xs text-[#94A3B8]">
                     <span>Institution / University</span>
                     <input
+                      id="auth-institution"
+                      name="institution"
                       type="text"
                       value={institution}
                       onChange={(e) => setInstitution(e.target.value)}
@@ -239,9 +243,11 @@ function AuthFormInner() {
                 </>
               )}
 
-              <label className="block space-y-1 text-xs text-[#94A3B8]">
+              <label htmlFor="auth-email" className="block space-y-1 text-xs text-[#94A3B8]">
                 <span>Email Address *</span>
                 <input
+                  id="auth-email"
+                  name="email"
                   type="email"
                   required
                   value={email}
@@ -251,9 +257,11 @@ function AuthFormInner() {
                 />
               </label>
 
-              <label className="block space-y-1 text-xs text-[#94A3B8]">
+              <label htmlFor="auth-password" className="block space-y-1 text-xs text-[#94A3B8]">
                 <span>Password * (min 6 characters)</span>
                 <input
+                  id="auth-password"
+                  name="password"
                   type="password"
                   required
                   minLength={6}

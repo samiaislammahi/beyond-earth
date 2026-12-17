@@ -51,7 +51,7 @@ export function NasaConnectClient() {
   const composedEmail = `Dear ${
     selectedResearcher.id === "grc-stem-engagement"
       ? "NASA Glenn Office of STEM Engagement Team"
-      : `Dr. / ${selectedResearcher.name}`
+      : selectedResearcher.name
   },
 
 My name is ${yourName || "[Your Name]"}, and I am a student/researcher interested in advanced materials, textile science, and aerospace applications.
@@ -76,7 +76,20 @@ ${profileLink || "[Professional Profile Link]"}`;
       setCopied(true);
       setTimeout(() => setCopied(false), 2200);
     } catch {
-      setCopied(false);
+      try {
+        const helper = document.createElement("textarea");
+        helper.value = composedEmail;
+        helper.style.position = "fixed";
+        helper.style.opacity = "0";
+        document.body.appendChild(helper);
+        helper.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(helper);
+        setCopied(ok);
+        if (ok) setTimeout(() => setCopied(false), 2200);
+      } catch {
+        setCopied(false);
+      }
     }
   }
 
@@ -101,7 +114,7 @@ ${profileLink || "[Professional Profile Link]"}`;
               Verified Public Directory (nasa.gov)
             </p>
             <h2 className="font-display text-3xl font-bold text-[#F1F5F9]">
-              NASA Glenn Researcher & Facility Directory
+              3. NASA Glenn Researcher &amp; Facility Directory
             </h2>
           </div>
 
@@ -112,6 +125,8 @@ ${profileLink || "[Professional Profile Link]"}`;
                 aria-hidden="true"
               />
               <input
+                id="nasa-directory-search"
+                name="nasaDirectorySearch"
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -122,6 +137,8 @@ ${profileLink || "[Professional Profile Link]"}`;
             </div>
 
             <select
+              id="nasa-team-filter"
+              name="nasaTeamFilter"
               aria-label="Filter by NASA Glenn team"
               value={teamFilter}
               onChange={(e) => setTeamFilter(e.target.value)}
@@ -258,9 +275,11 @@ ${profileLink || "[Professional Profile Link]"}`;
 
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-5 grid gap-3.5">
-            <label className="space-y-1 text-xs text-[#94A3B8]">
+            <label htmlFor="email-target-contact" className="space-y-1 text-xs text-[#94A3B8]">
               <span>Target Official Contact</span>
               <select
+                id="email-target-contact"
+                name="targetOfficialContact"
                 value={selectedResearcher.id}
                 onChange={(e) => {
                   const found = NASA_CONNECT_CONTENT.researchers.find(
@@ -281,9 +300,11 @@ ${profileLink || "[Professional Profile Link]"}`;
               </select>
             </label>
 
-            <label className="space-y-1 text-xs text-[#94A3B8]">
+            <label htmlFor="email-your-name" className="space-y-1 text-xs text-[#94A3B8]">
               <span>Your Name</span>
               <input
+                id="email-your-name"
+                name="emailYourName"
                 type="text"
                 value={yourName}
                 onChange={(e) => setYourName(e.target.value)}
@@ -292,9 +313,11 @@ ${profileLink || "[Professional Profile Link]"}`;
               />
             </label>
 
-            <label className="space-y-1 text-xs text-[#94A3B8]">
+            <label htmlFor="email-research-topic" className="space-y-1 text-xs text-[#94A3B8]">
               <span>Specific Research Topic</span>
               <input
+                id="email-research-topic"
+                name="emailResearchTopic"
                 type="text"
                 value={researchTopic}
                 onChange={(e) => setResearchTopic(e.target.value)}
@@ -303,9 +326,11 @@ ${profileLink || "[Professional Profile Link]"}`;
             </label>
 
             <div className="grid grid-cols-2 gap-3">
-              <label className="space-y-1 text-xs text-[#94A3B8]">
+              <label htmlFor="email-university" className="space-y-1 text-xs text-[#94A3B8]">
                 <span>University / Institution</span>
                 <input
+                  id="email-university"
+                  name="emailUniversity"
                   type="text"
                   value={university}
                   onChange={(e) => setUniversity(e.target.value)}
@@ -313,9 +338,11 @@ ${profileLink || "[Professional Profile Link]"}`;
                   className="w-full rounded-xl border border-[#3B82F6]/30 bg-[#050B18] px-3 py-2 text-sm text-[#F1F5F9]"
                 />
               </label>
-              <label className="space-y-1 text-xs text-[#94A3B8]">
+              <label htmlFor="email-country" className="space-y-1 text-xs text-[#94A3B8]">
                 <span>Country</span>
                 <input
+                  id="email-country"
+                  name="emailCountry"
                   type="text"
                   value={country}
                   onChange={(e) => setCountry(e.target.value)}
@@ -325,9 +352,11 @@ ${profileLink || "[Professional Profile Link]"}`;
               </label>
             </div>
 
-            <label className="space-y-1 text-xs text-[#94A3B8]">
+            <label htmlFor="email-profile-link" className="space-y-1 text-xs text-[#94A3B8]">
               <span>Professional Profile Link</span>
               <input
+                id="email-profile-link"
+                name="emailProfileLink"
                 type="url"
                 value={profileLink}
                 onChange={(e) => setProfileLink(e.target.value)}

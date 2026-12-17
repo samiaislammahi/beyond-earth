@@ -31,8 +31,11 @@ export function ScrollReveal({
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    if (prefersReducedMotion) {
-      gsap.set(el, { opacity: 1, x: 0, y: 0 });
+    const rect = el.getBoundingClientRect();
+    const alreadyNearOrAboveFold = rect.top < window.innerHeight * 0.92;
+
+    if (prefersReducedMotion || alreadyNearOrAboveFold) {
+      gsap.set(el, { clearProps: "opacity,transform" });
       return;
     }
 
@@ -44,12 +47,13 @@ export function ScrollReveal({
           opacity: 1,
           y: 0,
           x: 0,
-          duration: 0.72,
+          duration: 0.65,
           delay,
           ease: "power3.out",
+          clearProps: "opacity,transform",
           scrollTrigger: {
             trigger: el,
-            start: "top 88%",
+            start: "top 90%",
             once: true,
           },
         }

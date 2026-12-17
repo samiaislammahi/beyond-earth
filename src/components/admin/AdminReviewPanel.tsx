@@ -11,7 +11,9 @@ export interface AdminSubmissionItem {
   institution: string;
   category: string;
   description: string;
+  file_path?: string | null;
   file_name: string | null;
+  signedUrl?: string | null;
   status: "pending" | "approved" | "rejected";
   admin_notes: string | null;
   created_at: string;
@@ -111,14 +113,27 @@ export function AdminReviewPanel({
               </p>
 
               {item.file_name && (
-                <p className="text-xs text-[#22D3EE]">
-                  Attached file: {item.file_name}
-                </p>
+                <div className="flex flex-wrap items-center gap-3 text-xs text-[#22D3EE]">
+                  <span>Attached file: {item.file_name}</span>
+                  {item.signedUrl && (
+                    <a
+                      href={item.signedUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-lg border border-[#22D3EE]/40 bg-[#050B18] px-2.5 py-1 font-semibold hover:bg-[#3B82F6]/20 transition-colors"
+                    >
+                      Inspect Submitted File
+                    </a>
+                  )}
+                </div>
               )}
 
               <div className="flex flex-col gap-3 border-t border-[#3B82F6]/20 pt-4 sm:flex-row sm:items-center">
                 <input
+                  id={`admin-notes-${item.id}`}
+                  name={`adminNotes-${item.id}`}
                   type="text"
+                  aria-label={`Editorial review notes for ${item.project_title}`}
                   placeholder="Optional editorial review notes..."
                   value={notesById[item.id] ?? item.admin_notes ?? ""}
                   onChange={(e) =>

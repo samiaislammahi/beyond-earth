@@ -35,9 +35,13 @@ export function SkillAssessmentPanel() {
   useEffect(() => {
     const supabase = createClient();
     if (!supabase) return;
+    let active = true;
 
-    supabase.auth.getUser().then(async ({ data }) => {
+    async function syncAttempts() {
+      if (!supabase) return;
+      const { data } = await supabase.auth.getUser();
       const uid = data.user?.id ?? null;
+      if (!active) return;
       setUserId(uid);
       if (uid) {
         const { data: rows } = await supabase
@@ -46,10 +50,29 @@ export function SkillAssessmentPanel() {
           .order("created_at", { ascending: false })
           .limit(6);
 
-        if (rows) setHistory(rows as SavedAttempt[]);
+        if (active && rows) setHistory(rows as SavedAttempt[]);
+      } else {
+        setHistory([]);
       }
+    }
+
+    syncAttempts();
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange(() => {
+      syncAttempts();
     });
+
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
   }, []);
+
+  const answeredCount = filteredQuestions.filter(
+    (q) => selectedAnswers[q.id] !== undefined
+  ).length;
 
   const score = filteredQuestions.reduce((acc, q) => {
     return acc + (selectedAnswers[q.id] === q.correctIndex ? 1 : 0);
@@ -61,6 +84,14 @@ export function SkillAssessmentPanel() {
       : 0;
 
   async function handleSubmitQuiz() {
+    if (answeredCount < filteredQuestions.length) {
+      const remaining = filteredQuestions.length - answeredCount;
+      setStatusNote(
+        `Please answer all ${filteredQuestions.length} questions before grading (${remaining} remaining).`
+      );
+      return;
+    }
+
     setSubmitted(true);
     setStatusNote(null);
 
@@ -150,8 +181,7 @@ export function SkillAssessmentPanel() {
         </div>
 
         <span className="text-xs font-mono text-[#22D3EE]">
-          Answered: {Object.keys(selectedAnswers).filter((k) => filteredQuestions.some((q) => q.id === k)).length} /{" "}
-          {filteredQuestions.length}
+          Answered: {answeredCount} / {filteredQuestions.length}
         </span>
       </div>
 
@@ -259,10 +289,15 @@ export function SkillAssessmentPanel() {
             )}
           </div>
         ) : (
-          <p className="text-sm text-[#94A3B8]">
-            Select your answers above and submit to see your score and
-            scientific explanations.
-          </p>
+          <div className="space-y-1">
+            <p className="text-sm text-[#94A3B8]">
+              Select your answers above and submit to see your score and
+              scientific explanations.
+            </p>
+            {statusNote && (
+              <p className="text-xs text-amber-300">{statusNote}</p>
+            )}
+          </div>
         )}
 
         <div className="flex items-center gap-3">

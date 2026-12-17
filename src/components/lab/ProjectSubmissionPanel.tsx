@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   CheckCircle2,
@@ -36,6 +36,8 @@ interface SubmissionRecord {
 
 export function ProjectSubmissionPanel() {
   const supabaseConfigured = getSupabaseConfig().configured;
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
   const [submissions, setSubmissions] = useState<SubmissionRecord[]>([]);
   const [userId, setUserId] = useState<string | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -75,7 +77,9 @@ export function ProjectSubmissionPanel() {
       enriched = await Promise.all(
         rows.map(async (row) => {
           let signedUrl: string | null = null;
-          if (row.file_path) {
+          // Signing private Storage URLs requires an authenticated session;
+          // skip for anon visitors to avoid 400/403 storage API errors.
+          if (row.file_path && user?.id) {
             const { data: signed } = await supabase.storage
               .from("project-files")
               .createSignedUrl(row.file_path, 3600);
@@ -116,8 +120,21 @@ export function ProjectSubmissionPanel() {
       setLoading(false);
     });
 
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange(() => {
+      queryAndEnrichSubmissions(supabase).then((res) => {
+        if (!active) return;
+        setUserId(res.uid);
+        setIsAdmin(res.admin);
+        setSubmissions(res.enriched);
+        setLoading(false);
+      });
+    });
+
     return () => {
       active = false;
+      subscription.unsubscribe();
     };
   }, []);
 
@@ -207,6 +224,9 @@ export function ProjectSubmissionPanel() {
     setSubmitting(false);
 
     if (insertError) {
+      if (filePath) {
+        await supabase.storage.from("project-files").remove([filePath]);
+      }
       setFeedback({
         type: "error",
         text: `Submission failed: ${insertError.message}`,
@@ -217,6 +237,9 @@ export function ProjectSubmissionPanel() {
     setProjectTitle("");
     setDescription("");
     setFile(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
     setFeedback({
       type: "success",
       text: "Project submitted! It is now in Pending Review and will appear publicly once approved by an administrator.",
@@ -230,10 +253,10 @@ export function ProjectSubmissionPanel() {
         <div className="space-y-1">
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#22D3EE]">
             <FolderKanban className="h-3.5 w-3.5" aria-hidden="true" />
-            4. Research & Project Submission
+            4. Research &amp; Project Submission
           </span>
           <h3 className="font-display text-2xl font-bold text-[#F1F5F9]">
-            Share Student Research, Posters & Experimental Work
+            Share Student Research, Posters &amp; Experimental Work
           </h3>
           <p className="text-xs sm:text-sm text-[#94A3B8]">
             Categories: Textile Research Projects, Experimental Results,
@@ -241,10 +264,10 @@ export function ProjectSubmissionPanel() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#3B82F6]/35 bg-[#050B18] px-3 py-1 text-xs font-medium text-[#22D3EE]">
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-            Admin Review & Approval Required
+            Admin Review &amp; Approval Required
           </span>
           {isAdmin && (
             <Link
@@ -261,7 +284,7 @@ export function ProjectSubmissionPanel() {
       {!supabaseConfigured ? (
         <div className="rounded-xl border border-[#3B82F6]/30 bg-[#050B18]/80 p-5 text-sm text-[#94A3B8] space-y-2">
           <p className="font-semibold text-[#F1F5F9]">
-            Supabase Connection Needed for Live File Uploads & Approvals
+            Supabase Connection Needed for Live File Uploads &amp; Approvals
           </p>
           <p>
             Configure <code className="text-[#22D3EE]">NEXT_PUBLIC_SUPABASE_URL</code>{" "}
@@ -300,9 +323,14 @@ export function ProjectSubmissionPanel() {
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
-          <label className="space-y-1.5 text-xs sm:text-sm text-[#94A3B8]">
+          <label
+            htmlFor="sub-project-title"
+            className="space-y-1.5 text-xs sm:text-sm text-[#94A3B8]"
+          >
             <span>Project Title *</span>
             <input
+              id="sub-project-title"
+              name="projectTitle"
               type="text"
               required
               value={projectTitle}
@@ -312,9 +340,14 @@ export function ProjectSubmissionPanel() {
             />
           </label>
 
-          <label className="space-y-1.5 text-xs sm:text-sm text-[#94A3B8]">
+          <label
+            htmlFor="sub-category"
+            className="space-y-1.5 text-xs sm:text-sm text-[#94A3B8]"
+          >
             <span>Category *</span>
             <select
+              id="sub-category"
+              name="category"
               value={category}
               onChange={(e) =>
                 setCategory(e.target.value as (typeof PROJECT_CATEGORIES)[number])
@@ -329,9 +362,14 @@ export function ProjectSubmissionPanel() {
             </select>
           </label>
 
-          <label className="space-y-1.5 text-xs sm:text-sm text-[#94A3B8]">
+          <label
+            htmlFor="sub-name"
+            className="space-y-1.5 text-xs sm:text-sm text-[#94A3B8]"
+          >
             <span>Your Name *</span>
             <input
+              id="sub-name"
+              name="submitterName"
               type="text"
               required
               value={submitterName}
@@ -341,9 +379,14 @@ export function ProjectSubmissionPanel() {
             />
           </label>
 
-          <label className="space-y-1.5 text-xs sm:text-sm text-[#94A3B8]">
+          <label
+            htmlFor="sub-institution"
+            className="space-y-1.5 text-xs sm:text-sm text-[#94A3B8]"
+          >
             <span>Institution / University *</span>
             <input
+              id="sub-institution"
+              name="institution"
               type="text"
               required
               value={institution}
@@ -353,9 +396,14 @@ export function ProjectSubmissionPanel() {
             />
           </label>
 
-          <label className="sm:col-span-2 space-y-1.5 text-xs sm:text-sm text-[#94A3B8]">
+          <label
+            htmlFor="sub-description"
+            className="sm:col-span-2 space-y-1.5 text-xs sm:text-sm text-[#94A3B8]"
+          >
             <span>Project Description *</span>
             <textarea
+              id="sub-description"
+              name="description"
               required
               rows={4}
               value={description}
@@ -365,11 +413,17 @@ export function ProjectSubmissionPanel() {
             />
           </label>
 
-          <label className="sm:col-span-2 space-y-1.5 text-xs sm:text-sm text-[#94A3B8]">
+          <label
+            htmlFor="sub-file"
+            className="sm:col-span-2 space-y-1.5 text-xs sm:text-sm text-[#94A3B8]"
+          >
             <span>File Upload (PDF, PNG, JPG, or WEBP · max 10 MB)</span>
             <div className="flex flex-wrap items-center gap-3 rounded-xl border border-dashed border-[#3B82F6]/40 bg-[#050B18]/70 p-4">
               <FileUp className="h-5 w-5 text-[#22D3EE]" aria-hidden="true" />
               <input
+                ref={fileInputRef}
+                id="sub-file"
+                name="projectFile"
                 type="file"
                 accept=".pdf,image/png,image/jpeg,image/webp"
                 onChange={(e) => setFile(e.target.files?.[0] ?? null)}
@@ -388,7 +442,7 @@ export function ProjectSubmissionPanel() {
             </p>
           )}
 
-          <div className="sm:col-span-2 flex items-center justify-between gap-4">
+          <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-4">
             <p className="text-xs text-[#94A3B8]">
               Status upon submit: <strong>Pending Admin Review</strong>
             </p>
@@ -406,7 +460,7 @@ export function ProjectSubmissionPanel() {
       {/* Approved & Own Pending Showcase */}
       <div className="space-y-4 border-t border-[#3B82F6]/20 pt-6">
         <h4 className="font-display text-lg font-bold text-[#F1F5F9]">
-          Published Research Showcase & Your Submissions
+          Published Research Showcase &amp; Your Submissions
         </h4>
 
         {loading ? (
@@ -450,15 +504,24 @@ export function ProjectSubmissionPanel() {
                 <p className="text-sm leading-relaxed text-[#94A3B8]">
                   {item.description}
                 </p>
-                {item.signedUrl && (
-                  <a
-                    href={item.signedUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#22D3EE] hover:underline"
-                  >
-                    View Attachment ({item.file_name ?? "file"})
-                  </a>
+                {item.file_path && (
+                  item.signedUrl ? (
+                    <a
+                      href={item.signedUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#22D3EE] hover:underline"
+                    >
+                      View Attachment ({item.file_name ?? "file"})
+                    </a>
+                  ) : (
+                    <Link
+                      href="/auth?next=/virtual-lab"
+                      className="inline-flex items-center gap-1.5 text-xs text-[#94A3B8] hover:text-[#22D3EE]"
+                    >
+                      Attachment ({item.file_name ?? "file"}) · Sign in to download
+                    </Link>
+                  )
                 )}
               </div>
             ))}

@@ -11,6 +11,7 @@ import {
   Plus,
   ShieldAlert,
   Sliders,
+  Trash2,
 } from "lucide-react";
 import {
   calculateCoatingAddOn,
@@ -72,9 +73,13 @@ export function CoatingExperimentZone() {
   useEffect(() => {
     const supabase = createClient();
     if (!supabase) return;
+    let active = true;
 
-    supabase.auth.getUser().then(async ({ data }) => {
+    async function syncObservations() {
+      if (!supabase) return;
+      const { data } = await supabase.auth.getUser();
       const uid = data.user?.id ?? null;
+      if (!active) return;
       setUserId(uid);
       if (uid) {
         const { data: rows } = await supabase
@@ -84,7 +89,7 @@ export function CoatingExperimentZone() {
           .order("created_at", { ascending: false })
           .limit(10);
 
-        if (rows) {
+        if (active && rows) {
           setObservations(
             rows.map((r) => ({
               id: r.id,
@@ -98,9 +103,41 @@ export function CoatingExperimentZone() {
             }))
           );
         }
+      } else {
+        setObservations((prev) => prev.filter((item) => !item.persisted));
       }
+    }
+
+    syncObservations();
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange(() => {
+      syncObservations();
     });
+
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
   }, []);
+
+  async function handleDeleteObservation(entry: ObservationEntry) {
+    if (entry.persisted) {
+      const supabase = createClient();
+      if (supabase && userId) {
+        const { error } = await supabase
+          .from("lab_observations")
+          .delete()
+          .eq("id", entry.id);
+        if (error) {
+          setObsFeedback(`Could not delete row: ${error.message}`);
+          return;
+        }
+      }
+    }
+    setObservations((prev) => prev.filter((item) => item.id !== entry.id));
+  }
 
   const sim = simulateCoatingTradeOff(substrate, treatment, addOn);
 
@@ -273,7 +310,7 @@ export function CoatingExperimentZone() {
               </div>
             </div>
 
-            <label className="block space-y-2">
+            <label htmlFor="sim-coating-addon" className="block space-y-2">
               <div className="flex justify-between text-xs sm:text-sm">
                 <span className="font-semibold text-[#F1F5F9]">
                   3. Simulated Coating Dry Add-On (%)
@@ -283,6 +320,8 @@ export function CoatingExperimentZone() {
                 </span>
               </div>
               <input
+                id="sim-coating-addon"
+                name="simCoatingAddOn"
                 type="range"
                 min="2"
                 max="30"
@@ -394,9 +433,11 @@ export function CoatingExperimentZone() {
             onSubmit={handleAddObservation}
             className="grid gap-3 sm:grid-cols-4 items-end"
           >
-            <label className="space-y-1 text-xs text-[#94A3B8]">
+            <label htmlFor="obs-w1" className="space-y-1 text-xs text-[#94A3B8]">
               <span>Dry Mass Before W₁ (g)</span>
               <input
+                id="obs-w1"
+                name="obsW1"
                 type="number"
                 step="0.001"
                 required
@@ -405,9 +446,11 @@ export function CoatingExperimentZone() {
                 className="w-full rounded-xl border border-[#3B82F6]/30 bg-[#050B18] px-3 py-2 text-sm text-[#F1F5F9]"
               />
             </label>
-            <label className="space-y-1 text-xs text-[#94A3B8]">
+            <label htmlFor="obs-w2" className="space-y-1 text-xs text-[#94A3B8]">
               <span>Dry Mass After W₂ (g)</span>
               <input
+                id="obs-w2"
+                name="obsW2"
                 type="number"
                 step="0.001"
                 required
@@ -416,9 +459,11 @@ export function CoatingExperimentZone() {
                 className="w-full rounded-xl border border-[#3B82F6]/30 bg-[#050B18] px-3 py-2 text-sm text-[#F1F5F9]"
               />
             </label>
-            <label className="space-y-1 text-xs text-[#94A3B8]">
+            <label htmlFor="obs-notes" className="space-y-1 text-xs text-[#94A3B8]">
               <span>Observation Notes</span>
               <input
+                id="obs-notes"
+                name="obsNotes"
                 type="text"
                 placeholder="e.g. uniform film, slight edge stiffness"
                 value={obsNotes}
@@ -450,6 +495,7 @@ export function CoatingExperimentZone() {
                     <th className="px-4 py-2.5">W₂ (g)</th>
                     <th className="px-4 py-2.5">Add-On (%)</th>
                     <th className="px-4 py-2.5">Notes</th>
+                    <th className="px-3 py-2.5 text-right">Action</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#3B82F6]/15 bg-[#050B18]/60">
@@ -463,6 +509,16 @@ export function CoatingExperimentZone() {
                         {row.addOnPercent}%
                       </td>
                       <td className="px-4 py-2.5 text-[#94A3B8]">{row.notes || "—"}</td>
+                      <td className="px-3 py-2.5 text-right">
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteObservation(row)}
+                          aria-label="Delete observation row"
+                          className="inline-flex items-center justify-center rounded-lg p-1.5 text-[#94A3B8] hover:bg-[#0E1A33] hover:text-red-400 transition-colors"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                      </td>
                     </tr>
                   ))}
                 </tbody>

@@ -191,8 +191,9 @@ export const RESEARCH_PROPOSAL = {
   statusNotice:
     "Note: This document is a formal research proposal. No experimental measurements, laboratory results, or NASA qualification claims are fabricated or assumed prior to testing.",
   toc: [
-    { id: "introduction", label: "Introduction" },
-    { id: "background", label: "Background of the Research" },
+    { id: "introduction", label: "1. Introduction" },
+    { id: "background", label: "2. Background of the Research" },
+    { id: "surface-treatments", label: "3. Functional Surface Treatments" },
     { id: "problem-statement", label: "4. Problem Statement" },
     { id: "research-aim", label: "5. Research Aim" },
     { id: "research-objectives", label: "6. Research Objectives" },
@@ -216,7 +217,7 @@ export const RESEARCH_PROPOSAL = {
     { id: "testing-standards", label: "24. Proposed Testing Standards" },
   ],
   introduction: {
-    heading: "Introduction",
+    heading: "1. Introduction",
     paragraphs: [
       "Space exploration requires protective systems capable of supporting astronauts in environments that differ significantly from conditions on Earth.",
       "A spacesuit is not simply a garment. It is a complex protective system designed to support human survival and mobility during extravehicular activities (EVAs).",
@@ -238,7 +239,7 @@ export const RESEARCH_PROPOSAL = {
     ],
   },
   background: {
-    heading: "Background of the Research",
+    heading: "2. Background of the Research",
     introParagraphs: [
       "Traditional textile engineering has developed numerous materials and finishing technologies for protective clothing, industrial applications and extreme-environment performance.",
       "Some of these technologies may provide useful starting points for spacesuit-related material research.",
@@ -263,7 +264,7 @@ export const RESEARCH_PROPOSAL = {
     ],
     materialsNote:
       "The suitability of each material for a specific spacesuit layer must be assessed experimentally. No single fibre is assumed to meet all spacesuit requirements.",
-    treatmentsHeading: "Functional surface treatments",
+    treatmentsHeading: "3. Functional Surface Treatments",
     treatmentsIntro: "The study will investigate selected finishing technologies:",
     treatments: [
       "Polyurethane (PU)-based coating.",

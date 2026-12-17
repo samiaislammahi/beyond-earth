@@ -137,12 +137,14 @@ export function ThermalSimulationLab() {
             </div>
           </div>
 
-          <label className="block space-y-1.5">
+          <label htmlFor="thermal-thickness" className="block space-y-1.5">
             <div className="flex justify-between text-xs sm:text-sm">
               <span className="text-[#F1F5F9]">Textile Assembly Thickness</span>
               <span className="font-mono text-[#22D3EE]">{thicknessMm.toFixed(1)} mm</span>
             </div>
             <input
+              id="thermal-thickness"
+              name="thicknessMm"
               type="range"
               min="0.5"
               max="6.0"
@@ -153,12 +155,14 @@ export function ThermalSimulationLab() {
             />
           </label>
 
-          <label className="block space-y-1.5">
+          <label htmlFor="thermal-air-ratio" className="block space-y-1.5">
             <div className="flex justify-between text-xs sm:text-sm">
               <span className="text-[#F1F5F9]">Porosity / Trapped Gas Volume</span>
               <span className="font-mono text-[#22D3EE]">{Math.round(trappedAirRatio * 100)}%</span>
             </div>
             <input
+              id="thermal-air-ratio"
+              name="trappedAirRatio"
               type="range"
               min="0.15"
               max="0.9"
@@ -169,12 +173,14 @@ export function ThermalSimulationLab() {
             />
           </label>
 
-          <label className="block space-y-1.5">
+          <label htmlFor="thermal-mli-layers" className="block space-y-1.5">
             <div className="flex justify-between text-xs sm:text-sm">
               <span className="text-[#F1F5F9]">Aluminized Mylar MLI Shields</span>
               <span className="font-mono text-[#22D3EE]">{mliLayers} layers</span>
             </div>
             <input
+              id="thermal-mli-layers"
+              name="mliLayers"
               type="range"
               min="0"
               max="12"

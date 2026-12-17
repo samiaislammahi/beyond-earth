@@ -26,7 +26,15 @@
 html {
   background-color: #050b18;
   color: #f1f5f9;
-  scroll-behavior: smooth;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
 }
 
 body {

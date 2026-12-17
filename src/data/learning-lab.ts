@@ -8,6 +8,7 @@ export interface LearningModule {
   summary: string;
   image: string;
   imageAlt: string;
+  imageClass?: string;
   learningOutcomes: string[];
   sections: {
     heading: string;
@@ -205,6 +206,7 @@ export const LEARNING_MODULES: LearningModule[] = [
       "Planned module exploring antistatic finishes, surface electrical resistance (Ω), and active/passive dust-repelling fabric architectures.",
     image: "/images/nasa-misse-tray.jpg",
     imageAlt: "Space environment exposure hardware tray for materials durability (NASA)",
+    imageClass: "object-top",
     learningOutcomes: [
       "Coming Soon: Surface resistance measurement under controlled humidity conditioning.",
       "Coming Soon: Triboelectric charging of woven polymers against fine mineral dust.",

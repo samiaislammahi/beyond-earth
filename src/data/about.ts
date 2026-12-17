@@ -4,6 +4,7 @@ export interface CoreValue {
   description: string;
   image: string;
   imageAlt: string;
+  imageClass?: string;
   metricTag: string;
 }
 
@@ -43,7 +44,7 @@ export const ABOUT_CONTENT = {
     "Discover Space Science, Advanced Materials and the Future of Human Exploration.",
   tags: ["Space Science", "Research", "Innovation"],
   story: {
-    title: "Our Story",
+    title: "1. Our Story",
     image: "/images/about-story-lab.jpg",
     imageAlt:
       "Materials engineers inspecting translucent electrospun nanofiber fabric beside a prototype spacesuit in a research laboratory",
@@ -104,6 +105,7 @@ export const ABOUT_CONTENT = {
       image: "/images/nasa-misse-tray.jpg",
       imageAlt:
         "Materials International Space Station Experiment specimen tray prepared for controlled environmental exposure (NASA public domain)",
+      imageClass: "object-top",
       metricTag: "02 · RIGOR",
     },
     {

@@ -60,15 +60,29 @@ async function AdminQueueContent() {
     ? await supabase
         .from("project_submissions")
         .select(
-          "id, project_title, submitter_name, institution, category, description, file_name, status, admin_notes, created_at"
+          "id, project_title, submitter_name, institution, category, description, file_path, file_name, status, admin_notes, created_at"
         )
         .order("created_at", { ascending: false })
         .limit(50)
     : { data: [] };
 
-  return (
-    <AdminReviewPanel initialItems={(data ?? []) as AdminSubmissionItem[]} />
+  const enrichedItems: AdminSubmissionItem[] = await Promise.all(
+    (data ?? []).map(async (row) => {
+      let signedUrl: string | null = null;
+      if (supabase && row.file_path) {
+        const { data: signed } = await supabase.storage
+          .from("project-files")
+          .createSignedUrl(row.file_path, 3600);
+        signedUrl = signed?.signedUrl ?? null;
+      }
+      return {
+        ...(row as AdminSubmissionItem),
+        signedUrl,
+      };
+    })
   );
+
+  return <AdminReviewPanel initialItems={enrichedItems} />;
 }
 
 export default function AdminPage() {

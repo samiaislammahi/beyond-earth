@@ -13,7 +13,10 @@ import {
 } from "lucide-react";
 import { RESEARCH_PROPOSAL } from "@/data/proposal";
 import { HOME_CONTENT } from "@/data/about";
-import { StickyToc } from "@/components/research/StickyToc";
+import {
+  DesktopStickyToc,
+  MobileStickyToc,
+} from "@/components/research/StickyToc";
 import { SpacesuitLayerExplorer } from "@/components/research/SpacesuitLayerExplorer";
 import {
   AnimatedResearchTimeline,
@@ -81,13 +84,16 @@ export default function ResearchPage() {
         <SpacesuitLayerExplorer />
       </ScrollReveal>
 
+      {/* Mobile Sticky Jump Bar placed outside column wrapper so it sticks across the entire proposal */}
+      <MobileStickyToc items={RESEARCH_PROPOSAL.toc} />
+
       {/* Sticky TOC + Complete Proposal Text */}
-      <div className="lg:grid lg:grid-cols-12 lg:gap-8">
-        <div className="lg:col-span-3">
-          <StickyToc items={RESEARCH_PROPOSAL.toc} />
+      <div className="lg:grid lg:grid-cols-12 lg:gap-8 lg:items-start">
+        <div className="hidden lg:block lg:col-span-3 lg:sticky lg:top-24">
+          <DesktopStickyToc items={RESEARCH_PROPOSAL.toc} />
         </div>
 
-        <article className="lg:col-span-9 space-y-12">
+        <article className="min-w-0 lg:col-span-9 space-y-12">
           {/* 1. Introduction */}
           <section
             id="introduction"
@@ -184,7 +190,10 @@ export default function ResearchPage() {
               </p>
             </div>
 
-            <div className="space-y-3 rounded-xl border border-[#3B82F6]/25 bg-[#050B18]/75 p-5">
+            <div
+              id="surface-treatments"
+              className="scroll-mt-24 space-y-3 rounded-xl border border-[#3B82F6]/25 bg-[#050B18]/75 p-5"
+            >
               <h3 className="font-display text-xl font-bold text-[#22D3EE]">
                 {RESEARCH_PROPOSAL.background.treatmentsHeading}
               </h3>

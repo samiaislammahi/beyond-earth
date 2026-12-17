@@ -86,9 +86,11 @@ export function FounderContactForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="space-y-1.5 text-xs sm:text-sm text-[#94A3B8]">
+        <label htmlFor="founder-sender-name" className="space-y-1.5 text-xs sm:text-sm text-[#94A3B8]">
           <span>Your Name *</span>
           <input
+            id="founder-sender-name"
+            name="senderName"
             type="text"
             required
             value={senderName}
@@ -98,9 +100,11 @@ export function FounderContactForm() {
           />
         </label>
 
-        <label className="space-y-1.5 text-xs sm:text-sm text-[#94A3B8]">
+        <label htmlFor="founder-sender-email" className="space-y-1.5 text-xs sm:text-sm text-[#94A3B8]">
           <span>Your Email *</span>
           <input
+            id="founder-sender-email"
+            name="senderEmail"
             type="email"
             required
             value={senderEmail}
@@ -112,9 +116,11 @@ export function FounderContactForm() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="space-y-1.5 text-xs sm:text-sm text-[#94A3B8]">
+        <label htmlFor="founder-organization" className="space-y-1.5 text-xs sm:text-sm text-[#94A3B8]">
           <span>University / Organization</span>
           <input
+            id="founder-organization"
+            name="organization"
             type="text"
             value={organization}
             onChange={(e) => setOrganization(e.target.value)}
@@ -123,9 +129,11 @@ export function FounderContactForm() {
           />
         </label>
 
-        <label className="space-y-1.5 text-xs sm:text-sm text-[#94A3B8]">
+        <label htmlFor="founder-subject" className="space-y-1.5 text-xs sm:text-sm text-[#94A3B8]">
           <span>Subject *</span>
           <input
+            id="founder-subject"
+            name="subject"
             type="text"
             required
             value={subject}
@@ -136,9 +144,11 @@ export function FounderContactForm() {
         </label>
       </div>
 
-      <label className="block space-y-1.5 text-xs sm:text-sm text-[#94A3B8]">
+      <label htmlFor="founder-message" className="block space-y-1.5 text-xs sm:text-sm text-[#94A3B8]">
         <span>Message *</span>
         <textarea
+          id="founder-message"
+          name="message"
           required
           rows={4}
           value={message}

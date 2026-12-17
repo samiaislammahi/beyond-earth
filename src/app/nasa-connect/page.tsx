@@ -57,6 +57,9 @@ export default function NasaConnectPage() {
             </p>
           </div>
           <div className="lg:col-span-7 grid gap-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#22D3EE]">
+              1. NASA Glenn Research Areas &amp; Facilities
+            </p>
             {NASA_CONNECT_CONTENT.facilityHighlights.map((fac) => (
               <div
                 key={fac.name}
@@ -85,7 +88,7 @@ export default function NasaConnectPage() {
         </div>
       </header>
 
-      {/* 4-Step Contact Guide */}
+      {/* 2. 4-Step Contact Guide */}
       <section className="space-y-6">
         <ScrollReveal>
           <div className="space-y-1">
@@ -93,7 +96,7 @@ export default function NasaConnectPage() {
               Structured Outreach Workflow
             </p>
             <h2 className="font-display text-2xl font-bold text-[#F1F5F9] sm:text-3xl">
-              4-Step Responsible Contact Guide
+              2. 4-Step Responsible Contact Guide
             </h2>
           </div>
         </ScrollReveal>

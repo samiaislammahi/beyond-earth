@@ -43,7 +43,7 @@ export default function AboutPage() {
         <ScrollReveal className="lg:col-span-6 space-y-5">
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#22D3EE]">
             <Sparkles className="h-4 w-4" aria-hidden="true" />
-            <span>1. {ABOUT_CONTENT.story.title}</span>
+            <span>Origin &amp; Motivation</span>
           </div>
           <h2 className="font-display text-3xl font-bold text-[#F1F5F9]">
             {ABOUT_CONTENT.story.title}
@@ -188,7 +188,7 @@ export default function AboutPage() {
         </ScrollReveal>
       </section>
 
-      {/* 5. Core Values */}
+      {/* 4. Core Values */}
       <section className="space-y-8">
         <ScrollReveal>
           <div className="space-y-2">
@@ -196,7 +196,7 @@ export default function AboutPage() {
               Guiding Principles
             </p>
             <h2 className="font-display text-3xl font-bold text-[#F1F5F9] sm:text-4xl">
-              5. Core Values
+              4. Core Values
             </h2>
           </div>
         </ScrollReveal>
@@ -211,7 +211,7 @@ export default function AboutPage() {
                     alt={value.imageAlt}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    className={`object-cover ${value.imageClass ?? "object-center"} transition-transform duration-500 group-hover:scale-105`}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#050B18]/85 via-transparent to-transparent" />
                   <span className="absolute bottom-2.5 left-3 rounded-md border border-[#22D3EE]/35 bg-[#050B18]/80 px-2.5 py-0.5 text-[10px] font-semibold tracking-widest text-[#22D3EE]">

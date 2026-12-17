@@ -233,9 +233,11 @@ export function ProposalFormulaCalculator() {
             Coating Add-On Calculator (Section 11.3)
           </p>
           <div className="grid grid-cols-2 gap-3">
-            <label className="space-y-1 text-xs text-[#94A3B8]">
+            <label htmlFor="calc-w1" className="space-y-1 text-xs text-[#94A3B8]">
               <span>W₁ Before (g)</span>
               <input
+                id="calc-w1"
+                name="calcW1"
                 type="number"
                 step="0.01"
                 value={w1}
@@ -243,9 +245,11 @@ export function ProposalFormulaCalculator() {
                 className="w-full rounded-lg border border-[#3B82F6]/30 bg-[#050B18] px-3 py-1.5 text-sm text-[#F1F5F9]"
               />
             </label>
-            <label className="space-y-1 text-xs text-[#94A3B8]">
+            <label htmlFor="calc-w2" className="space-y-1 text-xs text-[#94A3B8]">
               <span>W₂ After (g)</span>
               <input
+                id="calc-w2"
+                name="calcW2"
                 type="number"
                 step="0.01"
                 value={w2}
@@ -267,9 +271,11 @@ export function ProposalFormulaCalculator() {
             Percentage Improvement Calculator (Section 14)
           </p>
           <div className="grid grid-cols-2 gap-3">
-            <label className="space-y-1 text-xs text-[#94A3B8]">
+            <label htmlFor="calc-control" className="space-y-1 text-xs text-[#94A3B8]">
               <span>Control Value</span>
               <input
+                id="calc-control"
+                name="calcControl"
                 type="number"
                 step="0.01"
                 value={controlVal}
@@ -277,9 +283,11 @@ export function ProposalFormulaCalculator() {
                 className="w-full rounded-lg border border-[#3B82F6]/30 bg-[#050B18] px-3 py-1.5 text-sm text-[#F1F5F9]"
               />
             </label>
-            <label className="space-y-1 text-xs text-[#94A3B8]">
+            <label htmlFor="calc-treated" className="space-y-1 text-xs text-[#94A3B8]">
               <span>Treated Value</span>
               <input
+                id="calc-treated"
+                name="calcTreated"
                 type="number"
                 step="0.01"
                 value={treatedVal}

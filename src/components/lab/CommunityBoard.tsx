@@ -100,25 +100,36 @@ export function CommunityBoard({
     if (!supabase) return;
     let active = true;
 
-    Promise.all([
-      supabase.auth.getUser(),
-      supabase
-        .from("community_posts")
-        .select(
-          "id, author_name, author_institution, post_type, title, body, target_researcher, consent_to_forward_nasa, is_expert_verified, created_at"
-        )
-        .eq("space_scope", spaceScope)
-        .order("created_at", { ascending: false })
-        .limit(30),
-    ]).then(([userRes, postsRes]) => {
+    async function loadData() {
+      if (!supabase) return;
+      const [userRes, postsRes] = await Promise.all([
+        supabase.auth.getUser(),
+        supabase
+          .from("community_posts")
+          .select(
+            "id, author_name, author_institution, post_type, title, body, target_researcher, consent_to_forward_nasa, is_expert_verified, created_at"
+          )
+          .eq("space_scope", spaceScope)
+          .order("created_at", { ascending: false })
+          .limit(30),
+      ]);
       if (!active) return;
       setUserId(userRes.data.user?.id ?? null);
       if (postsRes.data) setPosts(postsRes.data as CommunityPostRecord[]);
       setLoading(false);
+    }
+
+    loadData();
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange(() => {
+      loadData();
     });
 
     return () => {
       active = false;
+      subscription.unsubscribe();
     };
   }, [spaceScope]);
 
@@ -264,9 +275,11 @@ export function CommunityBoard({
           </p>
 
           <div className="grid gap-3 sm:grid-cols-2">
-            <label className="space-y-1 text-xs text-[#94A3B8]">
+            <label htmlFor={`cb-author-${spaceScope}`} className="space-y-1 text-xs text-[#94A3B8]">
               <span>Your Name *</span>
               <input
+                id={`cb-author-${spaceScope}`}
+                name="authorName"
                 type="text"
                 required
                 value={authorName}
@@ -274,9 +287,11 @@ export function CommunityBoard({
                 className="w-full rounded-xl border border-[#3B82F6]/30 bg-[#0E1A33]/70 px-3 py-2 text-sm text-[#F1F5F9]"
               />
             </label>
-            <label className="space-y-1 text-xs text-[#94A3B8]">
+            <label htmlFor={`cb-inst-${spaceScope}`} className="space-y-1 text-xs text-[#94A3B8]">
               <span>Institution / Background</span>
               <input
+                id={`cb-inst-${spaceScope}`}
+                name="authorInstitution"
                 type="text"
                 value={authorInstitution}
                 onChange={(e) => setAuthorInstitution(e.target.value)}
@@ -286,9 +301,11 @@ export function CommunityBoard({
           </div>
 
           {activeTab === "ask_scientist" && (
-            <label className="block space-y-1 text-xs text-[#94A3B8]">
+            <label htmlFor={`cb-target-${spaceScope}`} className="block space-y-1 text-xs text-[#94A3B8]">
               <span>Relevant NASA Glenn Topic / Contact Area (Optional)</span>
               <select
+                id={`cb-target-${spaceScope}`}
+                name="targetResearcher"
                 value={targetResearcher}
                 onChange={(e) => setTargetResearcher(e.target.value)}
                 className="w-full rounded-xl border border-[#3B82F6]/30 bg-[#0E1A33]/70 px-3 py-2 text-sm text-[#F1F5F9]"
@@ -303,9 +320,11 @@ export function CommunityBoard({
             </label>
           )}
 
-          <label className="block space-y-1 text-xs text-[#94A3B8]">
+          <label htmlFor={`cb-title-${spaceScope}`} className="block space-y-1 text-xs text-[#94A3B8]">
             <span>Topic Title *</span>
             <input
+              id={`cb-title-${spaceScope}`}
+              name="postTitle"
               type="text"
               required
               value={title}
@@ -315,9 +334,11 @@ export function CommunityBoard({
             />
           </label>
 
-          <label className="block space-y-1 text-xs text-[#94A3B8]">
+          <label htmlFor={`cb-body-${spaceScope}`} className="block space-y-1 text-xs text-[#94A3B8]">
             <span>Details *</span>
             <textarea
+              id={`cb-body-${spaceScope}`}
+              name="postBody"
               required
               rows={3}
               value={body}
@@ -328,8 +349,10 @@ export function CommunityBoard({
           </label>
 
           {activeTab === "ask_scientist" && (
-            <label className="flex items-start gap-2.5 text-xs text-[#94A3B8]">
+            <label htmlFor={`cb-consent-${spaceScope}`} className="flex items-start gap-2.5 text-xs text-[#94A3B8]">
               <input
+                id={`cb-consent-${spaceScope}`}
+                name="consentForward"
                 type="checkbox"
                 checked={consentForward}
                 onChange={(e) => setConsentForward(e.target.checked)}
