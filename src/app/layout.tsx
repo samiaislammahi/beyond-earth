@@ -32,6 +32,10 @@ export const metadata: Metadata = {
   },
   description:
     "An interactive research and virtual learning platform exploring advanced textile materials, functional surface coatings, and protective spacesuit engineering.",
+  icons: {
+    icon: "/images/logo.jpg",
+    apple: "/images/logo.jpg",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

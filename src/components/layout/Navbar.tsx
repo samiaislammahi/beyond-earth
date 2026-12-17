@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -63,37 +64,15 @@ export function Navbar() {
           href="/"
           className="group flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-[#22D3EE] rounded-lg"
         >
-          <span className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-[#22D3EE]/40 bg-[#0E1A33] shadow-[0_0_24px_-6px_rgba(34,211,238,0.6)] transition-transform group-hover:scale-105">
-            <svg
-              viewBox="0 0 36 36"
-              className="h-6 w-6"
-              fill="none"
-              aria-hidden="true"
-            >
-              <circle
-                cx="18"
-                cy="18"
-                r="10"
-                stroke="#3B82F6"
-                strokeWidth="1.75"
-              />
-              <ellipse
-                cx="18"
-                cy="18"
-                rx="15"
-                ry="6"
-                transform="rotate(-24 18 18)"
-                stroke="#22D3EE"
-                strokeWidth="1.5"
-              />
-              <path
-                d="M12 18h12M18 12v12"
-                stroke="#F1F5F9"
-                strokeOpacity="0.55"
-                strokeWidth="1.1"
-              />
-              <circle cx="27" cy="11" r="2" fill="#22D3EE" />
-            </svg>
+          <span className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#22D3EE]/50 bg-[#0E1A33] shadow-[0_0_24px_-6px_rgba(34,211,238,0.65)] transition-transform group-hover:scale-105">
+            <Image
+              src="/images/logo.jpg"
+              alt="BEYOND EARTH Space Research logo"
+              width={44}
+              height={44}
+              priority
+              className="h-full w-full rounded-full object-cover scale-105"
+            />
           </span>
           <span className="flex flex-col">
             <span className="font-display text-base font-bold tracking-wider text-[#F1F5F9] sm:text-lg">

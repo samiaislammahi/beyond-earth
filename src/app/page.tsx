@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowDown,
@@ -101,9 +102,18 @@ export default function HomePage() {
 
             <div className="glass-card max-w-2xl rounded-2xl p-6 space-y-3">
               <div className="flex items-center justify-between gap-4 border-b border-[#3B82F6]/20 pb-2.5">
-                <span className="font-display text-sm font-semibold uppercase tracking-wider text-[#22D3EE]">
-                  {HOME_CONTENT.missionHeading}
-                </span>
+                <div className="flex items-center gap-2.5">
+                  <Image
+                    src="/images/logo.jpg"
+                    alt="BEYOND EARTH emblem"
+                    width={28}
+                    height={28}
+                    className="h-7 w-7 rounded-full border border-[#22D3EE]/40 object-cover scale-105"
+                  />
+                  <span className="font-display text-sm font-semibold uppercase tracking-wider text-[#22D3EE]">
+                    {HOME_CONTENT.missionHeading}
+                  </span>
+                </div>
                 <span className="text-xs text-[#94A3B8]">
                   {HOME_CONTENT.founderCredit}
                 </span>
