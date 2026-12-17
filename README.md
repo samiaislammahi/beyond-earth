@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BEYOND EARTH – The Future of Space Textiles
 
-## Getting Started
+An interactive research platform and virtual textile-engineering learning lab dedicated to spacesuit textile materials, functional surface treatments, and space-environment durability research.
 
-First, run the development server:
+Founded by **Samia Islam Mahi** (B.Sc. Textile Engineering Student, Jhenaidah Textile Engineering College / BUTEX).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Home (`/`)**: Interactive rotating 3D Earth & star field (`React Three Fiber`), mission overview, and glowing 16:9 Watch briefings (`VRpHuznm0j0` & `reuwxxFVM1c`, lazy-loaded, muted ambient playback).
+- **About (`/about`)**: Our Story, Mission, Vision, and 6 Core Values.
+- **Research (`/research`)**: Full research proposal (*"Development and Evaluation of Multifunctional Coated Textile Materials for Next-Generation Spacesuit Applications"*), sticky Table of Contents, Interactive Spacesuit Layer Explorer, animated 7-stage experimental workflow, animated timeline, interactive formula calculators, references, and testing standards.
+- **Virtual Learning Lab (`/virtual-lab`)**: Welcome section, 6 dedicated module pages (`/virtual-lab/[slug]`, including Fiber Identification, Spacesuit Layer Explorer, Thermal Insulation, Textile Testing, plus 2 upcoming Coming Soon modules), online simulation workbench, digital observation table, real lab bench protocols, student project submissions with file uploads & admin approval (`/admin`), MCQ quizzes, and community discussions.
+- **NASA Glenn Connect (`/nasa-connect`)**: Verified `nasa.gov` public researcher & facility directory, 4-step responsible contact guide, interactive academic email template builder, and community Q&A (with explicit non-affiliation disclaimer).
+- **Founder (`/founder`)**: Academic background, research interests, Millennium Fellow Class of 2026 highlights, future research vision, direct email/LinkedIn links, and contact form.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4
+- Framer Motion, GSAP ScrollTrigger, React Three Fiber + Drei, Lenis smooth scroll
+- Supabase Auth, Postgres with Row-Level Security (RLS), and Storage (`@supabase/ssr`)
+- Zod validation & Vitest unit/content-integrity tests
 
-## Learn More
+## Local Setup
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Configure environment variables by copying `.env.local.example` to `.env.local`:
+   ```bash
+   cp .env.local.example .env.local
+   ```
+   Fill in `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
+3. Apply the Supabase database & storage schema in `supabase/migrations/001_initial_schema.sql` using the Supabase SQL Editor or CLI.
+4. *(Optional)* Add Samia Islam Mahi's portrait photograph at `public/images/founder.jpg`.
+5. Run checks and start the app:
+   ```bash
+   npm test
+   npm run lint
+   npm run build
+   npm run dev
+   ```

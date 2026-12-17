@@ -1,26 +1,151 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-space: #050b18;
+  --bg-card: #0e1a33;
+  --color-primary: #3b82f6;
+  --color-accent: #22d3ee;
+  --color-highlight: #ff7a45;
+  --color-text: #f1f5f9;
+  --color-muted: #94a3b8;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-space: #050b18;
+  --color-card: #0e1a33;
+  --color-primary: #3b82f6;
+  --color-accent: #22d3ee;
+  --color-highlight: #ff7a45;
+  --color-ink: #f1f5f9;
+  --color-muted: #94a3b8;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), var(--font-hind-siliguri), ui-sans-serif, system-ui, sans-serif;
+  --font-bangla: var(--font-hind-siliguri), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: #050b18;
+  color: #f1f5f9;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #050b18;
+  color: #f1f5f9;
+  font-family: var(--font-inter), var(--font-hind-siliguri), system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-space-grotesk), var(--font-hind-siliguri), system-ui, sans-serif;
+}
+
+.font-bangla {
+  font-family: var(--font-hind-siliguri), var(--font-inter), system-ui, sans-serif;
+}
+
+/* Futuristic subtle textile micro-grid + radial atmosphere */
+.space-grid-bg {
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(59, 130, 246, 0.14), transparent 45%),
+    radial-gradient(circle at 80% 35%, rgba(34, 211, 238, 0.1), transparent 42%),
+    linear-gradient(to right, rgba(59, 130, 246, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+.glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(14, 26, 51, 0.84) 0%,
+    rgba(14, 26, 51, 0.58) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(59, 130, 246, 0.22);
+  box-shadow:
+    0 20px 45px -24px rgba(2, 6, 18, 0.9),
+    inset 0 1px 0 rgba(241, 245, 249, 0.08);
+}
+
+.glass-card:hover {
+  border-color: rgba(34, 211, 238, 0.42);
+}
+
+/* #FF7A45 highlight color reserved STRICTLY for action buttons */
+.btn-highlight {
+  background-color: #ff7a45;
+  color: #050b18;
+  font-weight: 700;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 10px 28px -10px rgba(255, 122, 69, 0.6);
+}
+
+.btn-highlight:hover {
+  background-color: #ff8e61;
+  box-shadow: 0 14px 34px -8px rgba(255, 122, 69, 0.75);
+}
+
+.btn-highlight:focus-visible,
+.btn-secondary:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+.btn-secondary {
+  background: rgba(14, 26, 51, 0.78);
+  color: #f1f5f9;
+  border: 1px solid rgba(34, 211, 238, 0.42);
+  backdrop-filter: blur(12px);
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(59, 130, 246, 0.18);
+  border-color: #22d3ee;
+  box-shadow: 0 0 28px -8px rgba(34, 211, 238, 0.45);
+}
+
+.glow-frame {
+  box-shadow:
+    0 0 65px -16px rgba(34, 211, 238, 0.38),
+    0 0 90px -30px rgba(59, 130, 246, 0.35),
+    inset 0 1px 0 rgba(241, 245, 249, 0.12);
+}
+
+/* Custom thin scrollbars matching dark aerospace UI */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050b18;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }
