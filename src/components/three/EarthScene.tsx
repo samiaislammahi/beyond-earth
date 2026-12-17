@@ -170,6 +170,7 @@ function EarthRig({ reducedMotion, isMobile }: EarthRigProps) {
   const earthRef = useRef<THREE.Mesh>(null);
   const ringOneRef = useRef<THREE.Mesh>(null);
   const ringTwoRef = useRef<THREE.Mesh>(null);
+  const beaconOrbitRef = useRef<THREE.Group>(null);
   const groupRef = useRef<THREE.Group>(null);
   const { pointer } = useThree();
 
@@ -193,6 +194,9 @@ function EarthRig({ reducedMotion, isMobile }: EarthRigProps) {
     if (ringTwoRef.current) {
       ringTwoRef.current.rotation.z -= delta * 0.06;
     }
+    if (beaconOrbitRef.current) {
+      beaconOrbitRef.current.rotation.y += delta * 0.34;
+    }
     if (groupRef.current && !isMobile) {
       groupRef.current.rotation.x = THREE.MathUtils.lerp(
         groupRef.current.rotation.x,
@@ -210,7 +214,7 @@ function EarthRig({ reducedMotion, isMobile }: EarthRigProps) {
   const segments = isMobile ? 40 : 64;
 
   return (
-    <group ref={groupRef} position={isMobile ? [0, -0.35, 0] : [1.35, -0.1, 0]}>
+    <group ref={groupRef} position={isMobile ? [0, -0.45, 0] : [1.45, -0.08, 0]}>
       {/* Main Earth Sphere */}
       <mesh ref={earthRef} rotation={[0.22, -1.65, 0.12]}>
         <sphereGeometry args={[1.65, segments, segments]} />
@@ -219,31 +223,45 @@ function EarthRig({ reducedMotion, isMobile }: EarthRigProps) {
           roughness={0.62}
           metalness={0.18}
           emissive="#0A254D"
-          emissiveIntensity={0.45}
+          emissiveIntensity={0.48}
         />
       </mesh>
 
       {/* Atmospheric Fresnel Halo */}
-      <mesh scale={1.07}>
+      <mesh scale={1.08}>
         <sphereGeometry args={[1.65, segments, segments]} />
         <meshBasicMaterial
           color="#22D3EE"
           transparent
-          opacity={0.11}
+          opacity={0.13}
           side={THREE.BackSide}
         />
       </mesh>
 
       {/* Outer Orbital Telemetry Rings */}
       <mesh ref={ringOneRef} rotation={[Math.PI / 2.4, 0.25, 0]}>
-        <torusGeometry args={[2.22, 0.01, 12, isMobile ? 72 : 120]} />
-        <meshBasicMaterial color="#22D3EE" transparent opacity={0.42} />
+        <torusGeometry args={[2.22, 0.011, 12, isMobile ? 72 : 120]} />
+        <meshBasicMaterial color="#22D3EE" transparent opacity={0.45} />
       </mesh>
 
       <mesh ref={ringTwoRef} rotation={[Math.PI / 2.9, -0.45, 0]}>
         <torusGeometry args={[2.52, 0.008, 12, isMobile ? 72 : 120]} />
-        <meshBasicMaterial color="#3B82F6" transparent opacity={0.32} />
+        <meshBasicMaterial color="#3B82F6" transparent opacity={0.34} />
       </mesh>
+
+      {/* Orbiting LEO Micro-Satellite Beacon */}
+      <group rotation={[0.38, 0.2, -0.25]}>
+        <group ref={beaconOrbitRef}>
+          <mesh position={[2.22, 0, 0]}>
+            <sphereGeometry args={[0.048, 12, 12]} />
+            <meshBasicMaterial color="#22D3EE" />
+          </mesh>
+          <mesh position={[2.22, 0, 0]} scale={2.4}>
+            <sphereGeometry args={[0.048, 10, 10]} />
+            <meshBasicMaterial color="#22D3EE" transparent opacity={0.22} />
+          </mesh>
+        </group>
+      </group>
     </group>
   );
 }
