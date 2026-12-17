@@ -321,3 +321,22 @@ create policy "Users can delete own files or admins can delete any"
       or (select (auth.jwt() -> 'app_metadata' ->> 'role')) = 'admin'
     )
   );
+
+-- 8. Explicit least-privilege table grants for Supabase Data API (required when default public grants are restricted)
+grant usage on schema public to anon, authenticated;
+
+grant select on public.profiles to anon;
+grant select, insert, update on public.profiles to authenticated;
+
+grant select on public.project_submissions to anon;
+grant select, insert, update, delete on public.project_submissions to authenticated;
+
+grant select, insert on public.quiz_attempts to authenticated;
+
+grant select, insert, delete on public.lab_observations to authenticated;
+
+grant select on public.community_posts to anon;
+grant select, insert, delete on public.community_posts to authenticated;
+
+grant insert on public.founder_messages to anon;
+grant select, insert on public.founder_messages to authenticated;
