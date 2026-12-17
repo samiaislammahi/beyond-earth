@@ -107,15 +107,15 @@ export default function ResearchPage() {
                 <div className="overflow-hidden rounded-xl border border-[#3B82F6]/25 bg-[#050B18]">
                   <div className="relative aspect-[4/3] w-full">
                     <Image
-                      src="/images/nasa-airlock-suit.jpg"
-                      alt="Extravehicular spacesuit staged in the Quest airlock (NASA public domain)"
+                      src="/images/nasa-artemis-suit.jpg"
+                      alt="NASA Artemis generation spacesuit demonstration prototype (NASA public domain)"
                       fill
                       sizes="(max-width: 768px) 100vw, 320px"
                       className="object-cover"
                     />
                   </div>
                   <p className="p-2.5 text-[11px] text-[#94A3B8]">
-                    EVA spacesuit assembly in orbit (NASA public domain image)
+                    Artemis generation EVA spacesuit assembly (NASA public domain image)
                   </p>
                 </div>
               </div>

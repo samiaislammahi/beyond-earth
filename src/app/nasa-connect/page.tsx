@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Compass, ShieldAlert } from "lucide-react";
+import Image from "next/image";
+import { Compass, ExternalLink, ShieldAlert } from "lucide-react";
 import { NASA_CONNECT_CONTENT } from "@/data/nasa-connect";
 import { TextReveal } from "@/components/ui/TextReveal";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
@@ -38,6 +39,49 @@ export default function NasaConnectPage() {
             aria-hidden="true"
           />
           <p>{NASA_CONNECT_CONTENT.disclaimer}</p>
+        </div>
+
+        <div className="grid gap-6 pt-2 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-5 overflow-hidden rounded-2xl border border-[#3B82F6]/25 bg-[#050B18]">
+            <div className="relative aspect-[4/3] w-full">
+              <Image
+                src="/images/nasa-glenn-iss-materials.jpg"
+                alt="Materials researcher in a NASA Glenn Research Center laboratory (NASA public domain)"
+                fill
+                sizes="(max-width: 1024px) 100vw, 420px"
+                className="object-cover"
+              />
+            </div>
+            <p className="p-2.5 text-[11px] text-[#94A3B8]">
+              NASA Glenn Research Center materials testing laboratory (NASA public domain image)
+            </p>
+          </div>
+          <div className="lg:col-span-7 grid gap-3">
+            {NASA_CONNECT_CONTENT.facilityHighlights.map((fac) => (
+              <div
+                key={fac.name}
+                className="rounded-xl border border-[#3B82F6]/20 bg-[#050B18]/75 p-4 space-y-1.5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="font-display text-base font-bold text-[#F1F5F9]">
+                    {fac.name}
+                  </h2>
+                  <a
+                    href={fac.officialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[#22D3EE] hover:underline shrink-0"
+                  >
+                    Official Page
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  </a>
+                </div>
+                <p className="text-xs sm:text-sm leading-relaxed text-[#94A3B8]">
+                  {fac.summary}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </header>
 

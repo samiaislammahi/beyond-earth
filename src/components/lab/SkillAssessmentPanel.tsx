@@ -128,6 +128,7 @@ export function SkillAssessmentPanel() {
               "Textile Engineering",
               "Space Materials",
               "Spacesuit Systems",
+              "Scientific Challenges",
             ] as const
           ).map((cat) => (
             <button

@@ -128,6 +128,36 @@ export default async function LearningModuleDetailPage({
       {mod.slug === "thermal-insulation" && <ThermalSimulationLab />}
       {mod.slug === "textile-testing" && (
         <div className="space-y-8">
+          <section className="glass-card rounded-2xl p-6 sm:p-8 space-y-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#22D3EE]">
+              Universal Tensile Testing Rig Schematic (ISO 13934-1)
+            </p>
+            <div className="grid gap-6 md:grid-cols-12 md:items-center">
+              <div className="md:col-span-5 rounded-xl border border-[#3B82F6]/25 bg-[#050B18]/85 p-4 flex justify-center">
+                <svg viewBox="0 0 260 220" className="w-56 h-auto" role="img" aria-label="Universal tensile testing machine schematic">
+                  <rect x="35" y="175" width="120" height="30" rx="4" fill="#0E1A33" stroke="#3B82F6" strokeWidth="1.5" />
+                  <rect x="48" y="25" width="14" height="150" fill="#1E293B" stroke="#3B82F6" strokeWidth="1.2" />
+                  <rect x="128" y="25" width="14" height="150" fill="#1E293B" stroke="#3B82F6" strokeWidth="1.2" />
+                  <rect x="42" y="15" width="106" height="16" rx="3" fill="#0E1A33" stroke="#22D3EE" strokeWidth="1.5" />
+                  <rect x="54" y="65" width="82" height="14" rx="2" fill="#3B82F6" fillOpacity="0.4" stroke="#22D3EE" strokeWidth="1.2" />
+                  <rect x="87" y="79" width="16" height="14" fill="#94A3B8" />
+                  <rect x="89" y="93" width="12" height="34" fill="#22D3EE" fillOpacity="0.55" stroke="#22D3EE" strokeWidth="1" />
+                  <rect x="87" y="127" width="16" height="14" fill="#94A3B8" />
+                  <rect x="172" y="110" width="66" height="46" rx="4" fill="#0E1A33" stroke="#22D3EE" strokeWidth="1.4" />
+                  <polyline points="180,145 192,140 206,126 220,118 228,142" fill="none" stroke="#22D3EE" strokeWidth="2" />
+                  <line x1="142" y1="140" x2="172" y2="140" stroke="#3B82F6" strokeDasharray="3 3" />
+                </svg>
+              </div>
+              <div className="md:col-span-7 space-y-2.5 text-sm text-[#94A3B8]">
+                <h3 className="font-display text-xl font-bold text-[#F1F5F9]">
+                  Warp &amp; Weft Breaking Force + Data Acquisition
+                </h3>
+                <p>
+                  Conditioned textile strips (minimum 5 independent specimens per group where feasible) are clamped vertically between upper moving and lower fixed crosshead grips. Breaking force (N) and elongation at break (%) are logged separately in warp and weft directions for untreated controls (G1) versus PU, Silicone, Antistatic, and Combined samples (G2–G5).
+                </p>
+              </div>
+            </div>
+          </section>
           <ProposalFormulaCalculator />
           <CoatingExperimentZone />
         </div>

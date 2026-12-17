@@ -6,6 +6,7 @@ import {
   GraduationCap,
   HeartHandshake,
   Mail,
+  Phone,
   Sparkles,
   Telescope,
 } from "lucide-react";
@@ -66,6 +67,13 @@ export default function FounderPage() {
             >
               LinkedIn Profile
               <ExternalLink className="h-3.5 w-3.5 text-[#22D3EE]" aria-hidden="true" />
+            </a>
+            <a
+              href={`tel:${FOUNDER_CONTENT.phone}`}
+              className="btn-secondary inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs sm:text-sm font-semibold"
+            >
+              <Phone className="h-3.5 w-3.5 text-[#22D3EE]" aria-hidden="true" />
+              {FOUNDER_CONTENT.phone}
             </a>
           </div>
 

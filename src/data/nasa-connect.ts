@@ -17,6 +17,28 @@ export const NASA_CONNECT_CONTENT = {
     "Independent Initiative Notice: BEYOND EARTH is an independent educational and research platform. It is not affiliated with, endorsed by, sponsored by, or officially connected to NASA or the NASA Glenn Research Center. All directory entries below link strictly to officially published public pages and professional channels on nasa.gov.",
   heroSubtitle:
     "Discover NASA Glenn research areas and connect responsibly through officially published public channels.",
+  facilityHighlights: [
+    {
+      name: "Environmental Effects and Coatings Team",
+      summary:
+        "Works on aerospace materials, protective coatings, and extreme-environment durability (Space Environments Materials, Aero Environments Materials, Extreme Environments Testing Capabilities).",
+      officialUrl:
+        "https://www.nasa.gov/glenn/research/environmental-effects-coatings/",
+    },
+    {
+      name: "Lunar Environment Structural Test Rig (LESTR)",
+      summary:
+        "Research facility at NASA Glenn supporting cryogenic-vacuum mechanical evaluation including textile testing of spacesuit and habitat fabrics.",
+      officialUrl:
+        "https://www.nasa.gov/centers-and-facilities/glenn/lunar-environment-structural-test-rig/",
+    },
+    {
+      name: "NASA Glenn Office of STEM Engagement",
+      summary:
+        "Official outreach channel for students, educators, and STEM educational programs (GRC-Ed-Opportunities@mail.nasa.gov).",
+      officialUrl: "https://www.nasa.gov/glenn-stem/",
+    },
+  ],
   contactSteps: [
     {
       step: "01",

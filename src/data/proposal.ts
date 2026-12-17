@@ -124,8 +124,8 @@ export const SPACESUIT_LAYERS: SpacesuitLayer[] = [
     order: 5,
     zone: "Pressure & Restraint",
     name: "Pressure Garment Bladder",
-    material: "Urethane-coated nylon cloth (SHPL ~0.2 mm / bladder cloth 0.32 mm)",
-    thickness: "0.32 mm thick (innermost pressure envelope reference)",
+    material: "SHPL (~0.2 mm thick) & Urethane-coated nylon / bladder cloth",
+    thickness: "0.32 mm thick (bladder cloth reference) / ~0.2 mm SHPL",
     primaryRole:
       "Maintains a breathable, airtight pressurized atmosphere around the astronaut's body during EVA.",
     engineeringNotes:

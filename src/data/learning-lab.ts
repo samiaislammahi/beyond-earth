@@ -44,7 +44,8 @@ export interface QuizQuestion {
   category:
     | "Textile Engineering"
     | "Space Materials"
-    | "Spacesuit Systems";
+    | "Spacesuit Systems"
+    | "Scientific Challenges";
   question: string;
   options: string[];
   correctIndex: number;
@@ -519,5 +520,35 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     correctIndex: 1,
     explanation:
       "Section 10 & 19 strictly mandate SDS verification, proper PPE/ventilation, and prohibit hazardous fine silica dust or claiming NASA space qualification without formal evidence.",
+  },
+  {
+    id: "q9",
+    category: "Scientific Challenges",
+    question:
+      "Challenge: A PU coating lowers dust retention by 35% on Nylon (S3) but increases bending stiffness by 48%. Following Section 4 & Hypothesis H4, what is the sound scientific next step?",
+    options: [
+      "Discard the stiffness measurements because dust retention improved",
+      "Evaluate the multi-property trade-off across all groups (PU, Silicone, Antistatic, Combined) and verify statistical significance at α = 0.05",
+      "Immediately publish the PU coating as flight-qualified for lunar EVA",
+      "Stop using untreated control group G1",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Hypothesis H4 states that the best-performing material depends on balancing multiple properties rather than a single metric, analyzed objectively against untreated control G1.",
+  },
+  {
+    id: "q10",
+    category: "Scientific Challenges",
+    question:
+      "Challenge: You have 5 specimens per treatment condition, and Section 12 requires tensile and Martindale abrasion testing. Should the exact same 5 cloth swatches undergo both tests?",
+    options: [
+      "Yes, run tensile breaking force first and then abrade the torn fragments",
+      "No — Section 11.2 specifies preparing separate specimens for destructive tests such as tensile and abrasion testing",
+      "Only test warp direction to save specimens",
+      "Skip conditioning before the second test",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Section 11.2 explicitly specifies preparing separate independent conditioned specimens for destructive tests such as tensile strength and Martindale abrasion.",
   },
 ];

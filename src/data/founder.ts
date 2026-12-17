@@ -4,6 +4,7 @@ export const FOUNDER_CONTENT = {
   subtitle:
     "Textile Engineering Student | Aspiring Aerospace & Materials Scientist",
   email: "samiaislam6770@gmail.com",
+  phone: "01315014430",
   linkedinUrl: "https://www.linkedin.com/in/samia-islam",
   linkedinHandle: "linkedin.com/in/samia-islam",
   location: "Bangladesh",

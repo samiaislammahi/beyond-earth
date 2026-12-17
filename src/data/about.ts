@@ -58,9 +58,9 @@ export const ABOUT_CONTENT = {
   },
   mission: {
     title: "2. Our Mission",
-    image: "/images/nasa-citadel-glove.jpg",
+    image: "/images/nasa-glenn-iss-materials.jpg",
     imageAlt:
-      "Spacesuit glove endurance testing inside a specialized mechanical evaluation chamber (NASA public domain)",
+      "Materials researcher using a precision micropipette during surface treatment testing in a NASA Glenn laboratory (NASA public domain)",
     intro:
       "Our mission is to explore, study, and promote the development of advanced textile and material technologies that may contribute to safer and more sustainable human space exploration.",
     aimHeading: "We aim to:",

@@ -36,8 +36,9 @@ export function SpacesuitLayerExplorer() {
             Multilayer EVA Textile Architecture (Outer TMG → Inner LCVG)
           </h3>
           <p className="text-xs sm:text-sm text-[#94A3B8]">
-            Select any protective layer below to inspect its material composition,
-            reference thickness from the proposal schematics, and EVA function.
+            Click any layer in the stack or interactive cross-section diagram
+            below to inspect its material composition, reference thickness, and
+            protective role.
           </p>
         </div>
 
@@ -70,10 +71,10 @@ export function SpacesuitLayerExplorer() {
       </div>
 
       <div className="grid gap-8 lg:grid-cols-12">
-        {/* Interactive Cross-Section Stack */}
+        {/* Interactive Layer List */}
         <div className="lg:col-span-6 space-y-2.5">
           <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-[#94A3B8] px-1">
-            <span>Outer Space / Lunar Regolith Interface</span>
+            <span>Outermost Layer (Space / Lunar Dust Interface)</span>
             <span>Click layer to inspect</span>
           </div>
 
@@ -124,13 +125,113 @@ export function SpacesuitLayerExplorer() {
           </div>
 
           <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-[#94A3B8] px-1">
-            <span>Innermost Astronaut Skin-Contact Interface</span>
+            <span>Innermost Layer (Astronaut Skin Contact)</span>
             <span>8-Layer Integrated Assembly</span>
           </div>
         </div>
 
-        {/* Active Layer Detail & Cross-Section Vector Schematic */}
+        {/* Active Layer Detail & Interactive Exploded Isometric Schematic */}
         <div className="lg:col-span-6 flex flex-col justify-between gap-5">
+          {/* Interactive Exploded Isometric Vector Diagram (Proposal pp. 9 & 11) */}
+          <div className="rounded-2xl border border-[#3B82F6]/25 bg-[#050B18]/90 p-4 space-y-2">
+            <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-[#22D3EE]">
+              <span>Interactive Exploded Cross-Section</span>
+              <span className="text-[#94A3B8]">Click stratum plane</span>
+            </div>
+            <svg
+              viewBox="0 0 460 225"
+              className="w-full h-auto"
+              role="img"
+              aria-label="Interactive exploded spacesuit textile layer diagram"
+            >
+              {[
+                {
+                  id: "tmg-cover",
+                  y: 18,
+                  label: "Orthofabric (0.56 mm)",
+                  fill: "#F1F5F9",
+                },
+                {
+                  id: "tmg-insulation",
+                  y: 44,
+                  label: "7 Layers Aluminized Mylar (0.42 mm)",
+                  fill: "#22D3EE",
+                },
+                {
+                  id: "tmg-liner",
+                  y: 70,
+                  label: "TMG Liner / STF-Kevlar 1148 (0.25 mm)",
+                  fill: "#60A5FA",
+                },
+                {
+                  id: "restraint-layer",
+                  y: 96,
+                  label: "Dacron Restraint Layer",
+                  fill: "#3B82F6",
+                },
+                {
+                  id: "pressure-bladder",
+                  y: 122,
+                  label: "Urethane-Coated Nylon Bladder (0.32 mm)",
+                  fill: "#818CF8",
+                },
+                {
+                  id: "lcvg-outer",
+                  y: 148,
+                  label: "LCVG Outer (Nylon / Spandex)",
+                  fill: "#38BDF8",
+                },
+                {
+                  id: "lcvg-tubing",
+                  y: 174,
+                  label: "LCVG Water Cooling Tubing",
+                  fill: "#06B6D4",
+                },
+                {
+                  id: "lcvg-liner",
+                  y: 200,
+                  label: "LCVG Liner (Nylon Tricot)",
+                  fill: "#94A3B8",
+                },
+              ].map((plane) => {
+                const active = selectedLayer.id === plane.id;
+                return (
+                  <g
+                    key={plane.id}
+                    onClick={() => setSelectedId(plane.id)}
+                    className="cursor-pointer"
+                  >
+                    <polygon
+                      points={`45,${plane.y} 185,${plane.y - 11} 230,${plane.y + 4} 90,${plane.y + 15}`}
+                      fill={plane.fill}
+                      fillOpacity={active ? 0.55 : 0.16}
+                      stroke={active ? "#22D3EE" : plane.fill}
+                      strokeWidth={active ? 2.2 : 1.1}
+                    />
+                    <line
+                      x1="215"
+                      y1={plane.y}
+                      x2="246"
+                      y2={plane.y}
+                      stroke={active ? "#22D3EE" : "#475569"}
+                      strokeWidth="1"
+                      strokeDasharray={active ? undefined : "2 2"}
+                    />
+                    <text
+                      x="252"
+                      y={plane.y + 4}
+                      fill={active ? "#22D3EE" : "#94A3B8"}
+                      fontSize="10.5"
+                      fontWeight={active ? "700" : "500"}
+                    >
+                      {plane.label}
+                    </text>
+                  </g>
+                );
+              })}
+            </svg>
+          </div>
+
           <div className="rounded-2xl border border-[#22D3EE]/30 bg-[#050B18]/85 p-5 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="rounded-full border border-[#3B82F6]/35 bg-[#0E1A33] px-3 py-1 text-xs font-semibold text-[#22D3EE]">
@@ -170,33 +271,6 @@ export function SpacesuitLayerExplorer() {
                 <p className="text-sm leading-relaxed text-[#94A3B8]">
                   {selectedLayer.engineeringNotes}
                 </p>
-              </div>
-            </div>
-
-            {/* Clean Visual Thickness / Cross-Section Bar */}
-            <div className="pt-2">
-              <p className="mb-2 text-[11px] uppercase tracking-wider text-[#94A3B8]">
-                Cross-Section Position Visualization (Outer Left → Inner Right)
-              </p>
-              <div className="flex h-6 w-full overflow-hidden rounded-lg border border-[#3B82F6]/30 bg-[#0E1A33]">
-                {SPACESUIT_LAYERS.map((layer) => {
-                  const active = layer.id === selectedLayer.id;
-                  return (
-                    <button
-                      key={layer.id}
-                      type="button"
-                      onClick={() => setSelectedId(layer.id)}
-                      title={layer.name}
-                      aria-label={`Select ${layer.name}`}
-                      className="h-full flex-1 transition-all border-r border-[#050B18]/60 last:border-r-0"
-                      style={{
-                        backgroundColor: layer.colorHex,
-                        opacity: active ? 1 : 0.3,
-                        transform: active ? "scaleY(1.1)" : "scaleY(1)",
-                      }}
-                    />
-                  );
-                })}
               </div>
             </div>
           </div>

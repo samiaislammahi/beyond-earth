@@ -152,9 +152,13 @@ describe("Content integrity and strict rules", () => {
       "https://www.youtube.com/embed/reuwxxFVM1c"
     );
     expect(FOUNDER_CONTENT.email).toBe("samiaislam6770@gmail.com");
+    expect(FOUNDER_CONTENT.phone).toBe("01315014430");
     expect(FOUNDER_CONTENT.linkedinUrl).toBe(
       "https://www.linkedin.com/in/samia-islam"
     );
+    expect(
+      QUIZ_QUESTIONS.some((q) => q.category === "Scientific Challenges")
+    ).toBe(true);
   });
 
   it("uses only verified nasa.gov domains for NASA Glenn Connect entries", () => {
