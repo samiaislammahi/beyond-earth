@@ -2,13 +2,20 @@ import Image from "next/image";
 import Link from "next/link";
 import { Mail, ExternalLink, ShieldAlert } from "lucide-react";
 import { FOUNDER_CONTENT } from "@/data/founder";
+import { FlyingAstronaut } from "@/components/three/FlyingAstronaut";
 
 export function Footer() {
   return (
-    <footer className="mt-auto border-t border-[#3B82F6]/20 bg-[#050B18]/95">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-          <div className="space-y-3 lg:col-span-2">
+    <footer className="relative mt-auto overflow-hidden border-t border-[#3B82F6]/20 bg-[#050B18]/95">
+      {/* Subtle Cosmic Horizon Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 right-8 h-64 w-64 rounded-full bg-[#22D3EE]/10 blur-3xl"
+      />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid items-start gap-8 md:grid-cols-2 lg:grid-cols-12">
+          <div className="min-w-0 space-y-3 lg:col-span-4">
             <div className="flex items-center gap-3">
               <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-[#22D3EE]/45 bg-[#0E1A33] shadow-[0_0_20px_-6px_rgba(34,211,238,0.5)]">
                 <Image
@@ -38,7 +45,7 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="space-y-3">
+          <div className="min-w-0 space-y-3 lg:col-span-2">
             <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-[#F1F5F9]">
               Platform
             </h3>
@@ -71,7 +78,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="space-y-3">
+          <div className="min-w-0 space-y-3 lg:col-span-3">
             <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-[#F1F5F9]">
               Founder Contact
             </h3>
@@ -93,12 +100,16 @@ export function Footer() {
                 href={FOUNDER_CONTENT.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-[#94A3B8] hover:text-[#22D3EE] transition-colors"
+                className="flex items-start gap-2 text-[#94A3B8] hover:text-[#22D3EE] transition-colors break-all"
               >
-                <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-                LinkedIn · {FOUNDER_CONTENT.linkedinHandle}
+                <ExternalLink className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>LinkedIn · {FOUNDER_CONTENT.linkedinHandle}</span>
               </a>
             </div>
+          </div>
+
+          <div className="min-w-0 lg:col-span-3 flex items-center justify-center rounded-2xl border border-[#22D3EE]/20 bg-[#050B18]/80 p-2 backdrop-blur-sm">
+            <FlyingAstronaut variant="footer" />
           </div>
         </div>
 

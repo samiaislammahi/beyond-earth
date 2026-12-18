@@ -18,7 +18,6 @@ import { FOUNDER_CONTENT } from "@/data/founder";
 import { RESEARCH_PROPOSAL, SPACESUIT_LAYERS } from "@/data/proposal";
 import { LEARNING_MODULES } from "@/data/learning-lab";
 import { HeroEarthCanvas } from "@/components/three/HeroEarthCanvas";
-import { FlyingAstronaut } from "@/components/three/FlyingAstronaut";
 import { TextReveal } from "@/components/ui/TextReveal";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { TiltGlowCard } from "@/components/ui/TiltGlowCard";
@@ -136,7 +135,7 @@ const HERO_METRICS = [
 export default function HomePage() {
   return (
     <div className="flex flex-col">
-      {/* HERO SECTION WITH 3D EARTH, STAR FIELD, FULL-BLEED LUNAR EVA & FLYING ASTRONAUT */}
+      {/* HERO SECTION WITH 3D EARTH, STAR FIELD & FULL-BLEED LUNAR EVA */}
       <section className="relative flex min-h-[88vh] flex-col justify-between overflow-hidden border-b border-[#3B82F6]/20">
         <HeroEarthCanvas />
 
@@ -185,10 +184,10 @@ export default function HomePage() {
           className="pointer-events-none absolute -top-28 left-1/4 z-[3] h-80 w-80 rounded-full bg-[#3B82F6]/15 blur-3xl"
         />
 
-        <div className="relative z-10 mx-auto -mt-8 w-full max-w-7xl px-4 pt-0 pb-8 sm:px-6 lg:mt-0 lg:px-8 lg:pt-14 lg:pb-10">
-          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-8">
-            {/* Left Editorial Content Column */}
-            <div className="space-y-6 lg:col-span-7">
+        <div className="relative z-10 mx-auto -mt-8 flex w-full max-w-7xl flex-1 items-center px-4 pt-0 pb-10 sm:px-6 lg:mt-0 lg:px-8 lg:py-20">
+          <div className="w-full">
+            {/* Editorial Content Column (Left) — Right side stays open for Full-Bleed Apollo 11 EVA & 3D Earth */}
+            <div className="max-w-2xl space-y-6">
               <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-[#94A3B8]/30 bg-[#050B18]/80 px-4 py-1.5 backdrop-blur-md">
                 <Sparkles
                   className="h-3.5 w-3.5 shrink-0 text-[#7DD3FC]"
@@ -267,11 +266,6 @@ export default function HomePage() {
                   Watch Briefing
                 </a>
               </div>
-            </div>
-
-            {/* Right Lower Foreground — Flying EVA Astronaut Animation Below */}
-            <div className="flex flex-col justify-end lg:col-span-5 lg:min-h-[540px] lg:pt-56 xl:min-h-[580px] xl:pt-64">
-              <FlyingAstronaut compact />
             </div>
           </div>
         </div>
