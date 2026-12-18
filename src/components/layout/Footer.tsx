@@ -13,17 +13,17 @@ export function Footer() {
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
       >
         <div className="absolute -top-24 right-8 h-72 w-72 rounded-full bg-[#22D3EE]/10 blur-3xl" />
-        <div className="absolute inset-y-0 right-[-24px] flex w-full items-center justify-end opacity-25 sm:right-6 sm:w-4/5 sm:opacity-30 lg:w-3/5">
+        <div className="absolute inset-y-0 right-[-24px] flex w-full items-center justify-end opacity-35 sm:right-6 sm:w-4/5 md:opacity-30 lg:w-3/5">
           <FlyingAstronaut variant="footer-bg" />
         </div>
         {/* Uniform cosmic scrim across all columns so foreground typography remains crisp */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#050B18]/85 via-[#050B18]/65 to-[#050B18]/55" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#050B18]/85 via-[#050B18]/60 to-[#050B18]/45 md:via-[#050B18]/65 md:to-[#050B18]/55" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 drop-shadow-[0_1px_10px_rgba(5,11,24,0.95)]">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8 drop-shadow-[0_1px_10px_rgba(5,11,24,0.95)]">
+        <div className="grid gap-8 md:grid-cols-2 md:gap-10 lg:grid-cols-4">
           <div className="space-y-3 lg:col-span-2">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3.5">
               <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-[#22D3EE]/50 bg-[#0E1A33] shadow-[0_0_20px_-6px_rgba(34,211,238,0.5)]">
                 <Image
                   src="/images/logo.jpg"
@@ -33,11 +33,11 @@ export function Footer() {
                   className="h-full w-full rounded-full object-cover scale-105"
                 />
               </span>
-              <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2.5">
                 <span className="font-display text-lg font-bold tracking-wider text-[#F8FAFC]">
                   BEYOND EARTH
                 </span>
-                <span className="rounded-full border border-[#7DD3FC]/40 bg-[#0E1A33]/90 px-2.5 py-0.5 text-[11px] font-semibold text-[#7DD3FC]">
+                <span className="inline-flex w-fit rounded-full border border-[#7DD3FC]/40 bg-[#0E1A33]/90 px-2.5 py-0.5 text-[10px] font-semibold text-[#7DD3FC] sm:text-[11px]">
                   The Future of Space Textiles
                 </span>
               </div>
@@ -52,11 +52,11 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-3 border-t border-[#3B82F6]/15 pt-6 md:border-t-0 md:pt-0">
             <h3 className="font-display text-sm font-bold uppercase tracking-wider text-[#F8FAFC]">
               Platform
             </h3>
-            <ul className="space-y-2 text-sm font-medium text-[#E2E8F0]">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-[13px] font-medium text-[#E2E8F0] sm:block sm:space-y-2 sm:text-sm">
               <li>
                 <Link href="/about" className="hover:text-[#7DD3FC] transition-colors">
                   About BEYOND EARTH
@@ -85,7 +85,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-3 border-t border-[#3B82F6]/15 pt-6 md:border-t-0 md:pt-0">
             <h3 className="font-display text-sm font-bold uppercase tracking-wider text-[#F8FAFC]">
               Founder Contact
             </h3>

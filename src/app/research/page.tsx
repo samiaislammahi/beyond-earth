@@ -35,13 +35,13 @@ export const metadata: Metadata = {
 
 export default function ResearchPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16 space-y-12">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16 space-y-10 sm:space-y-12">
       {/* Explicit Research Proposal Header */}
-      <header className="glass-card rounded-3xl p-6 sm:p-10 space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#22D3EE]/40 bg-[#050B18]/85 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#22D3EE]">
-            <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-            {RESEARCH_PROPOSAL.documentTypeBadge}
+      <header className="glass-card rounded-3xl p-5 sm:p-10 space-y-5 sm:space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+          <span className="inline-flex max-w-full items-start gap-2 rounded-xl border border-[#22D3EE]/40 bg-[#050B18]/85 px-3 py-1.5 text-[11px] font-semibold uppercase leading-snug tracking-wider text-[#22D3EE] sm:items-center sm:rounded-full sm:px-4 sm:text-xs sm:tracking-widest">
+            <FileText className="mt-0.5 h-3.5 w-3.5 shrink-0 sm:mt-0" aria-hidden="true" />
+            <span>{RESEARCH_PROPOSAL.documentTypeBadge}</span>
           </span>
           <span className="text-xs font-medium text-[#94A3B8]">
             {RESEARCH_PROPOSAL.sectionTag}
@@ -51,10 +51,10 @@ export default function ResearchPage() {
         <TextReveal
           as="h1"
           text={RESEARCH_PROPOSAL.title}
-          className="font-display text-3xl font-bold leading-tight text-[#F1F5F9] sm:text-4xl lg:text-5xl"
+          className="font-display text-2xl font-bold leading-snug text-[#F1F5F9] sm:text-4xl lg:text-5xl lg:leading-tight"
         />
 
-        <div className="flex items-start gap-3 rounded-xl border border-[#3B82F6]/30 bg-[#050B18]/80 p-4 text-xs sm:text-sm text-[#94A3B8]">
+        <div className="flex items-start gap-3 rounded-xl border border-[#3B82F6]/30 bg-[#050B18]/80 p-3.5 sm:p-4 text-xs sm:text-sm text-[#94A3B8]">
           <AlertTriangle
             className="mt-0.5 h-4 w-4 shrink-0 text-[#22D3EE]"
             aria-hidden="true"
@@ -62,16 +62,16 @@ export default function ResearchPage() {
           <p>{RESEARCH_PROPOSAL.statusNotice}</p>
         </div>
 
-        <div className="flex flex-wrap gap-3">
+        <div className="grid grid-cols-1 gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
           <a
             href="#layer-explorer"
-            className="btn-highlight inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm"
+            className="btn-highlight inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm"
           >
             Inspect Spacesuit Layers
           </a>
           <Link
             href="/virtual-lab"
-            className="btn-secondary inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold"
+            className="btn-secondary inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold"
           >
             <FlaskConical className="h-4 w-4 text-[#22D3EE]" aria-hidden="true" />
             Open Virtual Learning Lab

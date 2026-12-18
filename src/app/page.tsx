@@ -136,13 +136,13 @@ export default function HomePage() {
   return (
     <div className="flex flex-col">
       {/* HERO SECTION WITH 3D EARTH, STAR FIELD & FULL-BLEED LUNAR EVA */}
-      <section className="relative flex min-h-[88vh] flex-col justify-between overflow-hidden border-b border-[#3B82F6]/20">
+      <section className="relative flex flex-col justify-between overflow-hidden border-b border-[#3B82F6]/20 lg:min-h-[88vh]">
         <HeroEarthCanvas />
 
-        {/* Responsive Lunar Surface & Apollo 11 EVA Visual (Full-width top on mobile, full-bleed right on desktop) */}
+        {/* Responsive Lunar Surface & Apollo 11 EVA Visual (Compact full-bleed top on mobile, full-bleed right on desktop) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none relative z-[2] w-full aspect-[4/3] sm:aspect-[16/10] overflow-hidden bg-[#050B18] pt-3 lg:pt-3 lg:aspect-auto lg:bg-transparent lg:absolute lg:inset-y-0 lg:right-0 lg:w-[60%] xl:w-[58%] hero-apollo-mask"
+          className="pointer-events-none relative z-[2] h-[248px] w-full overflow-hidden bg-[#050B18] pt-2 sm:h-[290px] lg:pt-3 lg:h-auto lg:bg-transparent lg:absolute lg:inset-y-0 lg:right-0 lg:w-[60%] xl:w-[58%] hero-apollo-mask"
         >
           <div className="relative h-full w-full">
             <Image
@@ -165,25 +165,25 @@ export default function HomePage() {
           className="pointer-events-none absolute -top-28 left-1/4 z-[3] h-80 w-80 rounded-full bg-[#3B82F6]/15 blur-3xl"
         />
 
-        <div className="relative z-10 mx-auto -mt-5 flex w-full max-w-7xl flex-1 items-center px-4 pt-0 pb-10 sm:px-6 lg:mt-0 lg:px-8 lg:py-20">
+        <div className="relative z-10 mx-auto -mt-3 flex w-full max-w-7xl flex-1 items-center px-4 pt-0 pb-7 sm:px-6 lg:mt-0 lg:px-8 lg:py-20">
           <div className="w-full">
             {/* Editorial Content Column (Left) — Right side stays open for Full-Bleed Apollo 11 EVA & 3D Earth */}
-            <div className="max-w-2xl space-y-6">
-              <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-[#94A3B8]/30 bg-[#050B18]/80 px-4 py-1.5 backdrop-blur-md">
+            <div className="max-w-2xl space-y-4 sm:space-y-6">
+              <div className="inline-flex max-w-full items-start gap-2 rounded-2xl border border-[#94A3B8]/30 bg-[#050B18]/85 px-3 py-1.5 backdrop-blur-md sm:items-center sm:rounded-full sm:px-4">
                 <Sparkles
-                  className="h-3.5 w-3.5 shrink-0 text-[#7DD3FC]"
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#7DD3FC] sm:mt-0"
                   aria-hidden="true"
                 />
-                <span className="text-xs font-medium tracking-wide text-[#E2E8F0]">
+                <span className="text-[11px] font-medium leading-snug tracking-wide text-[#E2E8F0] sm:text-xs">
                   {HOME_CONTENT.pillars.join("  •  ")}
                 </span>
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-2 sm:space-y-3">
                 <TextReveal
                   as="h1"
                   text={HOME_CONTENT.brand}
-                  className="font-display text-5xl font-bold tracking-tight text-[#F1F5F9] drop-shadow-[0_4px_26px_rgba(5,11,24,0.85)] sm:text-6xl lg:text-7xl"
+                  className="font-display text-[2.45rem] font-bold leading-[1.06] tracking-tight text-[#F1F5F9] drop-shadow-[0_4px_26px_rgba(5,11,24,0.85)] sm:text-6xl lg:text-7xl"
                   wordClasses={{
                     0: "text-[#F1F5F9]",
                     1: "bg-gradient-to-r from-[#E0F2FE] via-[#7DD3FC] to-[#38BDF8] bg-clip-text text-transparent",
@@ -193,57 +193,57 @@ export default function HomePage() {
                   as="p"
                   delay={0.12}
                   text={HOME_CONTENT.tagline}
-                  className="font-display text-lg font-semibold tracking-[0.2em] text-[#CBD5E1] drop-shadow-[0_2px_14px_rgba(5,11,24,0.9)] sm:text-2xl"
+                  className="font-display text-[13px] font-semibold tracking-[0.14em] text-[#CBD5E1] drop-shadow-[0_2px_14px_rgba(5,11,24,0.9)] sm:text-2xl sm:tracking-[0.2em]"
                 />
-                <div className="h-0.5 w-32 rounded-full bg-gradient-to-r from-[#7DD3FC] via-[#3B82F6] to-transparent" />
+                <div className="h-0.5 w-24 rounded-full bg-gradient-to-r from-[#7DD3FC] via-[#3B82F6] to-transparent sm:w-32" />
               </div>
 
-              <div className="glass-card max-w-xl rounded-2xl bg-[#050B18]/78 p-5 sm:p-6 space-y-3 backdrop-blur-xl">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#3B82F6]/20 pb-2.5">
-                  <div className="flex items-center gap-2.5">
+              <div className="glass-card max-w-xl rounded-2xl bg-[#050B18]/82 p-4 space-y-2.5 backdrop-blur-xl sm:bg-[#050B18]/78 sm:p-6 sm:space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#3B82F6]/20 pb-2 sm:gap-3 sm:pb-2.5">
+                  <div className="flex items-center gap-2">
                     <Image
                       src="/images/logo.jpg"
                       alt="BEYOND EARTH emblem"
                       width={28}
                       height={28}
-                      className="h-7 w-7 rounded-full border border-[#7DD3FC]/45 object-cover scale-105"
+                      className="h-6 w-6 rounded-full border border-[#7DD3FC]/45 object-cover scale-105 sm:h-7 sm:w-7"
                     />
-                    <span className="font-display text-xs font-semibold uppercase tracking-wider text-[#7DD3FC] sm:text-sm">
+                    <span className="font-display text-[11px] font-semibold uppercase tracking-wider text-[#7DD3FC] sm:text-sm">
                       {HOME_CONTENT.missionHeading}
                     </span>
                   </div>
-                  <span className="text-xs text-[#94A3B8]">
+                  <span className="text-[11px] text-[#94A3B8] sm:text-xs">
                     {HOME_CONTENT.founderCredit}
                   </span>
                 </div>
-                <p className="text-base leading-relaxed text-[#E2E8F0] sm:text-lg">
+                <p className="text-sm leading-relaxed text-[#E2E8F0] sm:text-lg">
                   {HOME_CONTENT.missionText}
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3.5 pt-1 sm:gap-4">
+              <div className="grid grid-cols-2 gap-2.5 pt-0.5 sm:flex sm:flex-wrap sm:items-center sm:gap-4 sm:pt-1">
                 <Link
                   href="/research"
-                  className="btn-highlight inline-flex items-center gap-2.5 rounded-xl px-6 py-3.5 text-sm sm:text-base"
+                  className="btn-highlight inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-[13px] sm:px-6 sm:py-3.5 sm:text-base"
                 >
                   Explore Research
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </Link>
                 <Link
                   href="/virtual-lab"
-                  className="btn-secondary inline-flex items-center gap-2.5 rounded-xl px-6 py-3.5 text-sm font-semibold sm:text-base"
+                  className="btn-secondary inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-[13px] font-semibold sm:px-6 sm:py-3.5 sm:text-base"
                 >
                   Start Learning
                   <FlaskConical
-                    className="h-4 w-4 text-[#7DD3FC]"
+                    className="h-4 w-4 shrink-0 text-[#7DD3FC]"
                     aria-hidden="true"
                   />
                 </Link>
                 <a
                   href="#watch"
-                  className="inline-flex items-center gap-2 px-2 py-2 text-xs font-medium uppercase tracking-widest text-[#CBD5E1] hover:text-[#7DD3FC] transition-colors"
+                  className="col-span-2 inline-flex items-center justify-center gap-2 py-1.5 text-[11px] font-medium uppercase tracking-widest text-[#CBD5E1] hover:text-[#7DD3FC] transition-colors sm:col-span-1 sm:px-2 sm:py-2 sm:text-xs"
                 >
-                  <ArrowDown className="h-4 w-4" aria-hidden="true" />
+                  <ArrowDown className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                   Watch Briefing
                 </a>
               </div>
@@ -271,7 +271,7 @@ export default function HomePage() {
       {/* WATCH SECTION DIRECTLY BELOW HERO */}
       <section
         id="watch"
-        className="relative mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24"
+        className="relative mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24"
       >
         <ScrollReveal>
           <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">

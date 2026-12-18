@@ -15,18 +15,18 @@ export const metadata: Metadata = {
 
 export default function NasaConnectPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16 space-y-14">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16 space-y-10 sm:space-y-14">
       {/* Header & Non-Affiliation Disclaimer */}
-      <header className="glass-card rounded-3xl p-6 sm:p-10 space-y-6">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#22D3EE]/35 bg-[#050B18]/85 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#22D3EE]">
-          <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-          NASA Glenn Connect · Public Scientific Outreach
+      <header className="glass-card rounded-3xl p-5 sm:p-10 space-y-5 sm:space-y-6">
+        <div className="inline-flex max-w-full items-center gap-2 rounded-xl border border-[#22D3EE]/35 bg-[#050B18]/85 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#22D3EE] sm:rounded-full sm:px-4 sm:text-xs sm:tracking-[0.2em]">
+          <Compass className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span>NASA Glenn Connect · Public Scientific Outreach</span>
         </div>
 
         <TextReveal
           as="h1"
           text="Connect with Aerospace Materials Research"
-          className="font-display text-3xl font-bold text-[#F1F5F9] sm:text-5xl"
+          className="font-display text-2xl font-bold text-[#F1F5F9] sm:text-5xl"
         />
 
         <p className="max-w-3xl text-base leading-relaxed text-[#94A3B8]">
@@ -65,7 +65,7 @@ export default function NasaConnectPage() {
                 key={fac.name}
                 className="rounded-xl border border-[#3B82F6]/20 bg-[#050B18]/75 p-4 space-y-1.5"
               >
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
                   <h2 className="font-display text-base font-bold text-[#F1F5F9]">
                     {fac.name}
                   </h2>

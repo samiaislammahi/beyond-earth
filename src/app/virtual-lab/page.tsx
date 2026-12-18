@@ -28,12 +28,12 @@ export const metadata: Metadata = {
 
 export default function VirtualLabPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16 space-y-16">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16 space-y-12 sm:space-y-16">
       {/* 1. Welcome Section */}
-      <section className="glass-card rounded-3xl p-6 sm:p-10">
+      <section className="glass-card rounded-3xl p-5 sm:p-10">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-6 space-y-5">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#22D3EE]/35 bg-[#050B18]/85 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#22D3EE]">
+          <div className="lg:col-span-6 space-y-4 sm:space-y-5">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#22D3EE]/35 bg-[#050B18]/85 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#22D3EE] sm:px-4 sm:text-xs sm:tracking-[0.2em]">
               <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
               1. Welcome Section
             </span>
@@ -41,7 +41,7 @@ export default function VirtualLabPage() {
             <TextReveal
               as="h1"
               text="VIRTUAL LEARNING LAB"
-              className="font-display text-4xl font-bold tracking-tight text-[#F1F5F9] sm:text-5xl"
+              className="font-display text-3xl font-bold tracking-tight text-[#F1F5F9] sm:text-5xl"
             />
             <p className="font-display text-lg font-semibold text-[#22D3EE] sm:text-xl">
               Learn. Experiment. Discover. Innovate.
@@ -78,19 +78,19 @@ export default function VirtualLabPage() {
               ))}
             </div>
 
-            <div className="flex flex-wrap gap-3 pt-1">
+            <div className="grid grid-cols-2 gap-2.5 pt-1 sm:flex sm:flex-wrap sm:gap-3">
               <a
                 href="#learning-modules"
-                className="btn-highlight inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm"
+                className="btn-highlight inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-[13px] sm:px-6 sm:text-sm"
               >
                 Start Learning
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </a>
               <a
                 href="#experiment-zone"
-                className="btn-secondary inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold"
+                className="btn-secondary inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-[13px] font-semibold sm:px-5 sm:text-sm"
               >
-                <Compass className="h-4 w-4 text-[#22D3EE]" aria-hidden="true" />
+                <Compass className="h-4 w-4 shrink-0 text-[#22D3EE]" aria-hidden="true" />
                 Jump to Simulator
               </a>
             </div>

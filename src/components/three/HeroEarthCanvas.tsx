@@ -42,8 +42,8 @@ export function HeroEarthCanvas() {
       aria-hidden="true"
     >
       <EarthScene reducedMotion={reducedMotion} isMobile={isMobile} />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#050B18]/45 via-transparent to-[#050B18]" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#050B18]/90 via-[#050B18]/50 to-transparent lg:via-[#050B18]/40" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#050B18]/75 via-[#050B18]/35 to-[#050B18] lg:from-[#050B18]/45 lg:via-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#050B18]/92 via-[#050B18]/60 to-transparent lg:from-[#050B18]/90 lg:via-[#050B18]/40" />
     </div>
   );
 }

@@ -15,9 +15,9 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20 space-y-20">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-14 lg:px-8 lg:py-20 space-y-12 sm:space-y-20">
       {/* Header */}
-      <section className="space-y-6">
+      <section className="space-y-4 sm:space-y-6">
         <div className="inline-flex flex-wrap items-center gap-2">
           {ABOUT_CONTENT.tags.map((tag) => (
             <span
@@ -153,17 +153,17 @@ export default function AboutPage() {
               <p key={index}>{paragraph}</p>
             ))}
           </div>
-          <div className="flex flex-wrap gap-3 pt-2">
+          <div className="grid grid-cols-1 gap-3 pt-2 sm:flex sm:flex-wrap">
             <Link
               href="/research"
-              className="btn-highlight inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm"
+              className="btn-highlight inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm"
             >
               Read Research Proposal
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               href="/founder"
-              className="btn-secondary inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold"
+              className="btn-secondary inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold"
             >
               Meet the Founder
             </Link>

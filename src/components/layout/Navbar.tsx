@@ -150,7 +150,7 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-[#3B82F6]/20 bg-[#050B18]/95 px-4 py-4 backdrop-blur-xl lg:hidden">
+        <div className="max-h-[calc(100dvh-70px)] overflow-y-auto border-t border-[#3B82F6]/20 bg-[#050B18]/95 px-4 py-4 backdrop-blur-xl lg:hidden">
           <nav className="flex flex-col gap-1.5" aria-label="Mobile Navigation">
             {NAV_LINKS.map((link) => {
               const isActive =
