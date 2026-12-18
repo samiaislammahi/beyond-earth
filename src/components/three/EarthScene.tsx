@@ -214,7 +214,7 @@ function EarthRig({ reducedMotion, isMobile }: EarthRigProps) {
   const segments = isMobile ? 40 : 64;
 
   return (
-    <group ref={groupRef} position={isMobile ? [0, -0.45, 0] : [1.45, -0.08, 0]}>
+    <group ref={groupRef} position={isMobile ? [0, -0.35, 0] : [0.22, 0.28, -0.3]}>
       {/* Main Earth Sphere */}
       <mesh ref={earthRef} rotation={[0.22, -1.65, 0.12]}>
         <sphereGeometry args={[1.65, segments, segments]} />

@@ -7,6 +7,7 @@ interface TextRevealProps {
   as?: "h1" | "h2" | "h3" | "p";
   className?: string;
   delay?: number;
+  wordClasses?: Record<number, string>;
 }
 
 export function TextReveal({
@@ -14,6 +15,7 @@ export function TextReveal({
   as = "h2",
   className = "",
   delay = 0,
+  wordClasses,
 }: TextRevealProps) {
   const prefersReducedMotion = useReducedMotion();
   const words = text.split(" ");
@@ -21,7 +23,20 @@ export function TextReveal({
 
   if (prefersReducedMotion) {
     const PlainTag = as;
-    return <PlainTag className={className}>{text}</PlainTag>;
+    return (
+      <PlainTag className={className}>
+        {words.map((word, index) => (
+          <span
+            key={`${word}-${index}`}
+            className={`inline-block mr-[0.26em] last:mr-0 ${
+              wordClasses?.[index] ?? ""
+            }`}
+          >
+            {word}
+          </span>
+        ))}
+      </PlainTag>
+    );
   }
 
   return (
@@ -37,7 +52,7 @@ export function TextReveal({
           className="inline-block overflow-hidden align-bottom mr-[0.26em] last:mr-0"
         >
           <motion.span
-            className="inline-block"
+            className={`inline-block ${wordClasses?.[index] ?? ""}`}
             variants={{
               hidden: { y: "105%", opacity: 0 },
               visible: {

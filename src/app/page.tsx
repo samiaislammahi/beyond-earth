@@ -136,26 +136,65 @@ const HERO_METRICS = [
 export default function HomePage() {
   return (
     <div className="flex flex-col">
-      {/* HERO SECTION WITH 3D EARTH, STAR FIELD & FLYING EVA ASTRONAUT */}
+      {/* HERO SECTION WITH 3D EARTH, STAR FIELD, FULL-BLEED LUNAR EVA & FLYING ASTRONAUT */}
       <section className="relative flex min-h-[88vh] flex-col justify-between overflow-hidden border-b border-[#3B82F6]/20">
         <HeroEarthCanvas />
+
+        {/* Desktop Full-Bleed Right Lunar Surface & Apollo 11 EVA Backdrop */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 z-[2] hidden w-[60%] overflow-hidden lg:block xl:w-[58%]"
+          style={{
+            maskImage:
+              "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.28) 14%, rgba(0,0,0,0.85) 34%, #000 52%, #000 100%)",
+            WebkitMaskImage:
+              "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.28) 14%, rgba(0,0,0,0.85) 34%, #000 52%, #000 100%)",
+          }}
+        >
+          <Image
+            src="/images/nasa-apollo11-eva.jpg"
+            alt="Apollo 11 lunar surface EVA spacesuit standing on cratered lunar regolith (NASA public domain AS11-40-5903)"
+            fill
+            priority
+            sizes="60vw"
+            className="object-cover object-[42%_6%] scale-[1.03]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#050B18] via-[#050B18]/25 to-[#050B18]/40" />
+          <div className="absolute inset-0 bg-[#0B1E44]/15 mix-blend-color" />
+        </div>
+
+        {/* Mobile Full-Width Top Lunar Surface EVA Banner */}
+        <div
+          aria-hidden="true"
+          className="relative z-[2] w-full aspect-[16/10] sm:aspect-[16/9] overflow-hidden bg-[#050B18] lg:hidden"
+        >
+          <Image
+            src="/images/nasa-apollo11-eva.jpg"
+            alt="Apollo 11 lunar surface EVA spacesuit standing on cratered lunar regolith (NASA public domain AS11-40-5903)"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[50%_10%] scale-[1.03]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#050B18] via-[#050B18]/25 to-[#050B18]/30" />
+        </div>
 
         {/* Subtle ambient cyan & blue horizon glow */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-28 left-1/4 z-0 h-80 w-80 rounded-full bg-[#3B82F6]/15 blur-3xl"
+          className="pointer-events-none absolute -top-28 left-1/4 z-[3] h-80 w-80 rounded-full bg-[#3B82F6]/15 blur-3xl"
         />
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-12 pb-8 sm:px-6 lg:px-8 lg:pt-14 lg:pb-8">
+        <div className="relative z-10 mx-auto -mt-8 w-full max-w-7xl px-4 pt-0 pb-8 sm:px-6 lg:mt-0 lg:px-8 lg:pt-14 lg:pb-10">
           <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-8">
             {/* Left Editorial Content Column */}
             <div className="space-y-6 lg:col-span-7">
-              <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-[#22D3EE]/35 bg-[#0E1A33]/85 px-4 py-1.5 backdrop-blur-md">
+              <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-[#94A3B8]/30 bg-[#050B18]/80 px-4 py-1.5 backdrop-blur-md">
                 <Sparkles
-                  className="h-3.5 w-3.5 shrink-0 text-[#22D3EE]"
+                  className="h-3.5 w-3.5 shrink-0 text-[#7DD3FC]"
                   aria-hidden="true"
                 />
-                <span className="text-xs font-medium tracking-wide text-[#22D3EE]">
+                <span className="text-xs font-medium tracking-wide text-[#E2E8F0]">
                   {HOME_CONTENT.pillars.join("  •  ")}
                 </span>
               </div>
@@ -164,18 +203,22 @@ export default function HomePage() {
                 <TextReveal
                   as="h1"
                   text={HOME_CONTENT.brand}
-                  className="font-display text-5xl font-bold tracking-tight text-[#F1F5F9] drop-shadow-[0_0_28px_rgba(34,211,238,0.22)] sm:text-6xl lg:text-7xl"
+                  className="font-display text-5xl font-bold tracking-tight text-[#F1F5F9] drop-shadow-[0_4px_26px_rgba(5,11,24,0.85)] sm:text-6xl lg:text-7xl"
+                  wordClasses={{
+                    0: "text-[#F1F5F9]",
+                    1: "bg-gradient-to-r from-[#E0F2FE] via-[#7DD3FC] to-[#38BDF8] bg-clip-text text-transparent",
+                  }}
                 />
                 <TextReveal
                   as="p"
                   delay={0.12}
                   text={HOME_CONTENT.tagline}
-                  className="font-display text-lg font-semibold tracking-[0.18em] text-[#22D3EE] sm:text-2xl"
+                  className="font-display text-lg font-semibold tracking-[0.2em] text-[#CBD5E1] drop-shadow-[0_2px_14px_rgba(5,11,24,0.9)] sm:text-2xl"
                 />
-                <div className="h-0.5 w-28 rounded-full bg-gradient-to-r from-[#22D3EE] via-[#3B82F6] to-transparent" />
+                <div className="h-0.5 w-32 rounded-full bg-gradient-to-r from-[#7DD3FC] via-[#3B82F6] to-transparent" />
               </div>
 
-              <div className="glass-card max-w-2xl rounded-2xl p-5 sm:p-6 space-y-3">
+              <div className="glass-card max-w-xl rounded-2xl bg-[#050B18]/78 p-5 sm:p-6 space-y-3 backdrop-blur-xl">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#3B82F6]/20 pb-2.5">
                   <div className="flex items-center gap-2.5">
                     <Image
@@ -183,9 +226,9 @@ export default function HomePage() {
                       alt="BEYOND EARTH emblem"
                       width={28}
                       height={28}
-                      className="h-7 w-7 rounded-full border border-[#22D3EE]/40 object-cover scale-105"
+                      className="h-7 w-7 rounded-full border border-[#7DD3FC]/45 object-cover scale-105"
                     />
-                    <span className="font-display text-xs font-semibold uppercase tracking-wider text-[#22D3EE] sm:text-sm">
+                    <span className="font-display text-xs font-semibold uppercase tracking-wider text-[#7DD3FC] sm:text-sm">
                       {HOME_CONTENT.missionHeading}
                     </span>
                   </div>
@@ -193,7 +236,7 @@ export default function HomePage() {
                     {HOME_CONTENT.founderCredit}
                   </span>
                 </div>
-                <p className="text-base leading-relaxed text-[#F1F5F9] sm:text-lg">
+                <p className="text-base leading-relaxed text-[#E2E8F0] sm:text-lg">
                   {HOME_CONTENT.missionText}
                 </p>
               </div>
@@ -212,13 +255,13 @@ export default function HomePage() {
                 >
                   Start Learning
                   <FlaskConical
-                    className="h-4 w-4 text-[#22D3EE]"
+                    className="h-4 w-4 text-[#7DD3FC]"
                     aria-hidden="true"
                   />
                 </Link>
                 <a
                   href="#watch"
-                  className="inline-flex items-center gap-2 px-2 py-2 text-xs font-medium uppercase tracking-widest text-[#94A3B8] hover:text-[#22D3EE] transition-colors"
+                  className="inline-flex items-center gap-2 px-2 py-2 text-xs font-medium uppercase tracking-widest text-[#CBD5E1] hover:text-[#7DD3FC] transition-colors"
                 >
                   <ArrowDown className="h-4 w-4" aria-hidden="true" />
                   Watch Briefing
@@ -226,34 +269,8 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right NASA Lunar EVA Card (Top) & Flying EVA Astronaut Stage (Bottom) */}
-            <div className="flex flex-col gap-4 lg:col-span-5">
-              <Link
-                href="/research#layer-explorer"
-                className="glass-card glow-frame group relative mx-auto flex w-full max-w-md flex-col overflow-hidden rounded-2xl border border-[#22D3EE]/35 p-1.5 transition-all duration-300 hover:-translate-y-0.5 lg:max-w-none"
-              >
-                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-[#050B18]">
-                  <Image
-                    src="/images/nasa-apollo11-eva.jpg"
-                    alt="Apollo 11 lunar surface EVA spacesuit standing on cratered lunar regolith (NASA public domain AS11-40-5903)"
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="object-cover object-top origin-top scale-[1.05] transition-transform duration-500 group-hover:scale-[1.09]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#050B18]/75 via-transparent to-transparent" />
-                </div>
-                <div className="flex items-center justify-between gap-2 px-2.5 pt-2.5 pb-1.5">
-                  <span className="text-xs font-semibold text-[#F1F5F9]">
-                    Lunar Surface &amp; Suit Protection Heritage
-                  </span>
-                  <ArrowRight
-                    className="h-3.5 w-3.5 shrink-0 text-[#22D3EE] transition-transform group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </div>
-              </Link>
-
+            {/* Right Lower Foreground — Flying EVA Astronaut Animation Below */}
+            <div className="flex flex-col justify-end lg:col-span-5 lg:min-h-[540px] lg:pt-56 xl:min-h-[580px] xl:pt-64">
               <FlyingAstronaut compact />
             </div>
           </div>
