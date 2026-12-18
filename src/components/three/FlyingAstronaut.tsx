@@ -15,7 +15,7 @@ import { type MouseEvent } from "react";
  * - Respects `prefers-reduced-motion: reduce` by pausing continuous loops cleanly.
  * - Strictly avoids `#FF7A45` (reserved exclusively for action buttons).
  */
-export function FlyingAstronaut() {
+export function FlyingAstronaut({ compact = false }: { compact?: boolean }) {
   const prefersReducedMotion = useReducedMotion();
 
   const pointerX = useMotionValue(0);
@@ -44,7 +44,11 @@ export function FlyingAstronaut() {
       onMouseMove={handlePointerMove}
       onMouseLeave={handlePointerLeave}
       aria-hidden="true"
-      className="relative flex h-[230px] w-full select-none items-center justify-center overflow-visible sm:h-[270px] lg:h-[440px]"
+      className={`relative flex w-full select-none items-center justify-center overflow-visible ${
+        compact
+          ? "h-[195px] sm:h-[225px] lg:h-[235px]"
+          : "h-[230px] sm:h-[270px] lg:h-[440px]"
+      }`}
     >
       {/* Orbital Reticle & Shooting Stars Stage */}
       <svg
@@ -184,7 +188,11 @@ export function FlyingAstronaut() {
 
           <svg
             viewBox="0 0 310 260"
-            className="h-[190px] w-[228px] drop-shadow-[0_18px_36px_rgba(34,211,238,0.28)] sm:h-[230px] sm:w-[275px] lg:h-[310px] lg:w-[370px]"
+            className={`drop-shadow-[0_18px_36px_rgba(34,211,238,0.28)] ${
+              compact
+                ? "h-[170px] w-[204px] sm:h-[196px] sm:w-[235px] lg:h-[212px] lg:w-[254px]"
+                : "h-[190px] w-[228px] sm:h-[230px] sm:w-[275px] lg:h-[310px] lg:w-[370px]"
+            }`}
           >
             <defs>
               <linearGradient id="suitShellGrad" x1="0%" y1="0%" x2="100%" y2="100%">

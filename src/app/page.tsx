@@ -146,8 +146,8 @@ export default function HomePage() {
           className="pointer-events-none absolute -top-28 left-1/4 z-0 h-80 w-80 rounded-full bg-[#3B82F6]/15 blur-3xl"
         />
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-16 pb-10 sm:px-6 lg:px-8 lg:pt-24 lg:pb-12">
-          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-6">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-12 pb-8 sm:px-6 lg:px-8 lg:pt-14 lg:pb-8">
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-8">
             {/* Left Editorial Content Column */}
             <div className="space-y-6 lg:col-span-7">
               <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-[#22D3EE]/35 bg-[#0E1A33]/85 px-4 py-1.5 backdrop-blur-md">
@@ -226,9 +226,38 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Orbital Flight Stage — Flying EVA Astronaut ("Novochari") */}
-            <div className="lg:col-span-5">
-              <FlyingAstronaut />
+            {/* Right Orbital Flight Stage & NASA Lunar EVA Horizon Card */}
+            <div className="flex flex-col gap-4 lg:col-span-5">
+              <FlyingAstronaut compact />
+
+              <Link
+                href="/research#layer-explorer"
+                className="glass-card glow-frame group relative mx-auto block w-full max-w-md overflow-hidden rounded-2xl border border-[#22D3EE]/35 p-1.5 transition-all duration-300 hover:-translate-y-0.5 lg:max-w-none"
+              >
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#050B18]">
+                  <Image
+                    src="/images/nasa-apollo11-eva.jpg"
+                    alt="Apollo 11 lunar surface EVA spacesuit standing on cratered lunar regolith (NASA public domain AS11-40-5903)"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="object-cover object-top origin-top scale-[1.06] transition-transform duration-500 group-hover:scale-[1.1]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#050B18]/90 via-[#050B18]/15 to-transparent" />
+                  <span className="absolute top-2.5 left-2.5 rounded-full border border-[#22D3EE]/35 bg-[#050B18]/80 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#22D3EE] backdrop-blur-sm">
+                    Apollo 11 EVA · NASA Public Domain
+                  </span>
+                  <div className="absolute inset-x-3 bottom-2.5 flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-[#F1F5F9]">
+                      Lunar Surface &amp; Suit Protection Heritage
+                    </span>
+                    <ArrowRight
+                      className="h-3.5 w-3.5 shrink-0 text-[#22D3EE] transition-transform group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
+                  </div>
+                </div>
+              </Link>
             </div>
           </div>
         </div>
