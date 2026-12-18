@@ -39,6 +39,15 @@ function AuthFormInner() {
       setCurrentUserEmail(data.user?.email ?? null);
       setIsAdmin(data.user?.app_metadata?.role === "admin");
     });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setCurrentUserEmail(session?.user?.email ?? null);
+      setIsAdmin(session?.user?.app_metadata?.role === "admin");
+    });
+
+    return () => subscription.unsubscribe();
   }, []);
 
   async function handleSubmit(e: React.FormEvent) {
@@ -76,6 +85,10 @@ function AuthFormInner() {
       email,
       password,
       options: {
+        data: {
+          full_name: fullName.trim() || email.split("@")[0],
+          institution: institution.trim(),
+        },
         emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(
           safeNext
         )}`,
@@ -221,6 +234,7 @@ function AuthFormInner() {
                       id="auth-full-name"
                       name="fullName"
                       type="text"
+                      autoComplete="name"
                       required
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
@@ -234,6 +248,7 @@ function AuthFormInner() {
                       id="auth-institution"
                       name="institution"
                       type="text"
+                      autoComplete="organization"
                       value={institution}
                       onChange={(e) => setInstitution(e.target.value)}
                       placeholder="e.g. BUTEX / Jhenaidah Textile Engineering College"
@@ -249,6 +264,7 @@ function AuthFormInner() {
                   id="auth-email"
                   name="email"
                   type="email"
+                  autoComplete="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -263,6 +279,7 @@ function AuthFormInner() {
                   id="auth-password"
                   name="password"
                   type="password"
+                  autoComplete={mode === "signin" ? "current-password" : "new-password"}
                   required
                   minLength={6}
                   value={password}

@@ -139,43 +139,24 @@ export default function HomePage() {
       <section className="relative flex min-h-[88vh] flex-col justify-between overflow-hidden border-b border-[#3B82F6]/20">
         <HeroEarthCanvas />
 
-        {/* Desktop Full-Bleed Right Lunar Surface & Apollo 11 EVA Backdrop */}
+        {/* Responsive Lunar Surface & Apollo 11 EVA Visual (Full-width top on mobile, full-bleed right on desktop) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-[2] hidden w-[60%] overflow-hidden lg:block xl:w-[58%]"
-          style={{
-            maskImage:
-              "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.28) 14%, rgba(0,0,0,0.85) 34%, #000 52%, #000 100%)",
-            WebkitMaskImage:
-              "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.28) 14%, rgba(0,0,0,0.85) 34%, #000 52%, #000 100%)",
-          }}
+          className="pointer-events-none relative z-[2] w-full aspect-[4/3] sm:aspect-[16/10] overflow-hidden bg-[#050B18] pt-3 lg:pt-3 lg:aspect-auto lg:bg-transparent lg:absolute lg:inset-y-0 lg:right-0 lg:w-[60%] xl:w-[58%] hero-apollo-mask"
         >
-          <Image
-            src="/images/nasa-apollo11-eva.jpg"
-            alt="Apollo 11 lunar surface EVA spacesuit standing on cratered lunar regolith (NASA public domain AS11-40-5903)"
-            fill
-            priority
-            sizes="60vw"
-            className="object-cover object-[42%_6%] scale-[1.03]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#050B18] via-[#050B18]/25 to-[#050B18]/40" />
-          <div className="absolute inset-0 bg-[#0B1E44]/15 mix-blend-color" />
-        </div>
-
-        {/* Mobile Full-Width Top Lunar Surface EVA Banner */}
-        <div
-          aria-hidden="true"
-          className="relative z-[2] w-full aspect-[16/10] sm:aspect-[16/9] overflow-hidden bg-[#050B18] lg:hidden"
-        >
-          <Image
-            src="/images/nasa-apollo11-eva.jpg"
-            alt="Apollo 11 lunar surface EVA spacesuit standing on cratered lunar regolith (NASA public domain AS11-40-5903)"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-[50%_10%] scale-[1.03]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#050B18] via-[#050B18]/25 to-[#050B18]/30" />
+          <div className="relative h-full w-full">
+            <Image
+              src="/images/nasa-apollo11-eva.jpg"
+              alt="Apollo 11 lunar surface EVA spacesuit standing on cratered lunar regolith (NASA public domain AS11-40-5903)"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 58vw"
+              className="object-cover object-top lg:object-[42%_0%]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#050B18] via-[#050B18]/25 to-transparent" />
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-[#050B18]/80 to-transparent" />
+            <div className="hidden lg:block absolute inset-0 bg-[#0B1E44]/15 mix-blend-color" />
+          </div>
         </div>
 
         {/* Subtle ambient cyan & blue horizon glow */}
@@ -184,7 +165,7 @@ export default function HomePage() {
           className="pointer-events-none absolute -top-28 left-1/4 z-[3] h-80 w-80 rounded-full bg-[#3B82F6]/15 blur-3xl"
         />
 
-        <div className="relative z-10 mx-auto -mt-8 flex w-full max-w-7xl flex-1 items-center px-4 pt-0 pb-10 sm:px-6 lg:mt-0 lg:px-8 lg:py-20">
+        <div className="relative z-10 mx-auto -mt-5 flex w-full max-w-7xl flex-1 items-center px-4 pt-0 pb-10 sm:px-6 lg:mt-0 lg:px-8 lg:py-20">
           <div className="w-full">
             {/* Editorial Content Column (Left) — Right side stays open for Full-Bleed Apollo 11 EVA & 3D Earth */}
             <div className="max-w-2xl space-y-6">

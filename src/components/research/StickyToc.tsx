@@ -33,7 +33,7 @@ export function MobileStickyToc({ items }: { items: readonly TocItem[] }) {
   }, [items]);
 
   return (
-    <div className="sticky top-[65px] z-30 rounded-xl border border-[#3B82F6]/30 bg-[#0E1A33]/95 p-3 backdrop-blur-lg lg:hidden">
+    <div className="sticky top-[69px] z-30 rounded-xl border border-[#3B82F6]/30 bg-[#0E1A33]/95 p-3 backdrop-blur-lg lg:hidden">
       <label
         htmlFor="mobile-toc-select"
         className="flex items-center justify-between gap-2 text-xs font-semibold text-[#22D3EE]"

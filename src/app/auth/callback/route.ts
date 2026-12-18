@@ -12,6 +12,28 @@ export async function GET(request: Request) {
     if (supabase) {
       const { error } = await supabase.auth.exchangeCodeForSession(code);
       if (!error) {
+        const {
+          data: { user },
+        } = await supabase.auth.getUser();
+        if (user) {
+          const metaName =
+            typeof user.user_metadata?.full_name === "string" &&
+            user.user_metadata.full_name.trim().length > 0
+              ? user.user_metadata.full_name.trim()
+              : (user.email?.split("@")[0] ?? "Researcher");
+          const metaInstitution =
+            typeof user.user_metadata?.institution === "string"
+              ? user.user_metadata.institution.trim()
+              : "";
+          await supabase.from("profiles").upsert(
+            {
+              id: user.id,
+              full_name: metaName,
+              institution: metaInstitution,
+            },
+            { onConflict: "id", ignoreDuplicates: true }
+          );
+        }
         return NextResponse.redirect(`${origin}${safeNext}`);
       }
     }

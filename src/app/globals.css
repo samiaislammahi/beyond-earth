@@ -125,6 +125,27 @@ h4,
     inset 0 1px 0 rgba(241, 245, 249, 0.12);
 }
 
+@media (min-width: 1024px) {
+  .hero-apollo-mask {
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.28) 14%,
+      rgba(0, 0, 0, 0.85) 34%,
+      #000 52%,
+      #000 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.28) 14%,
+      rgba(0, 0, 0, 0.85) 34%,
+      #000 52%,
+      #000 100%
+    );
+  }
+}
+
 /* Custom thin scrollbars matching dark aerospace UI */
 ::-webkit-scrollbar {
   width: 8px;

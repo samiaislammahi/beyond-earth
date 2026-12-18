@@ -92,6 +92,7 @@ export function FounderContactForm() {
             id="founder-sender-name"
             name="senderName"
             type="text"
+            autoComplete="name"
             required
             value={senderName}
             onChange={(e) => setSenderName(e.target.value)}
@@ -106,6 +107,7 @@ export function FounderContactForm() {
             id="founder-sender-email"
             name="senderEmail"
             type="email"
+            autoComplete="email"
             required
             value={senderEmail}
             onChange={(e) => setSenderEmail(e.target.value)}
@@ -122,6 +124,7 @@ export function FounderContactForm() {
             id="founder-organization"
             name="organization"
             type="text"
+            autoComplete="organization"
             value={organization}
             onChange={(e) => setOrganization(e.target.value)}
             placeholder="Institution or team"

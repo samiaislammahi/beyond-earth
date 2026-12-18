@@ -107,10 +107,13 @@ export function Footer() {
                 href={FOUNDER_CONTENT.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-start gap-2 text-[#E2E8F0] hover:text-[#7DD3FC] transition-colors break-all"
+                className="flex items-start gap-2 text-[13px] leading-snug text-[#E2E8F0] hover:text-[#7DD3FC] transition-colors"
               >
                 <ExternalLink className="mt-0.5 h-4 w-4 shrink-0 text-[#7DD3FC]" aria-hidden="true" />
-                <span>LinkedIn · {FOUNDER_CONTENT.linkedinHandle}</span>
+                <span className="min-w-0 break-words">
+                  LinkedIn ·{" "}
+                  <span className="inline-block">{FOUNDER_CONTENT.linkedinHandle}</span>
+                </span>
               </a>
             </div>
           </div>
