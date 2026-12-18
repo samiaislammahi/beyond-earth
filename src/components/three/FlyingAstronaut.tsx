@@ -533,19 +533,6 @@ export function FlyingAstronaut({ compact = false }: { compact?: boolean }) {
           </svg>
         </motion.div>
       </motion.div>
-
-      {/* Subtle Orbital Telemetry Readout Tag */}
-      <div className="pointer-events-none absolute bottom-1 right-1 sm:bottom-3 sm:right-2">
-        <div className="glass-card inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] font-medium tracking-wider text-[#22D3EE]">
-          <span className="relative flex h-2 w-2">
-            {!prefersReducedMotion && (
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#22D3EE] opacity-75" />
-            )}
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#22D3EE]" />
-          </span>
-          <span>EVA FLIGHT · ORTHO-FABRIC SHIELD</span>
-        </div>
-      </div>
     </div>
   );
 }

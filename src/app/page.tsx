@@ -241,10 +241,7 @@ export default function HomePage() {
                     sizes="(max-width: 1024px) 100vw, 42vw"
                     className="object-cover object-top origin-top scale-[1.05] transition-transform duration-500 group-hover:scale-[1.09]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#050B18]/75 via-transparent to-[#050B18]/35" />
-                  <span className="absolute top-2.5 left-2.5 rounded-full border border-[#22D3EE]/35 bg-[#050B18]/85 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#22D3EE] backdrop-blur-sm">
-                    Apollo 11 EVA · NASA Public Domain
-                  </span>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#050B18]/75 via-transparent to-transparent" />
                 </div>
                 <div className="flex items-center justify-between gap-2 px-2.5 pt-2.5 pb-1.5">
                   <span className="text-xs font-semibold text-[#F1F5F9]">
