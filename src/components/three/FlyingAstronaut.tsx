@@ -20,11 +20,12 @@ export function FlyingAstronaut({
   variant = "default",
 }: {
   compact?: boolean;
-  variant?: "default" | "compact" | "footer";
+  variant?: "default" | "compact" | "footer" | "footer-bg";
 }) {
   const prefersReducedMotion = useReducedMotion();
   const isCompact = compact || variant === "compact";
   const isFooter = variant === "footer";
+  const isFooterBg = variant === "footer-bg";
 
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
@@ -53,11 +54,13 @@ export function FlyingAstronaut({
       onMouseLeave={handlePointerLeave}
       aria-hidden="true"
       className={`relative flex w-full select-none items-center justify-center ${
-        isFooter
-          ? "h-[195px] overflow-hidden sm:h-[215px]"
-          : isCompact
-            ? "h-[195px] overflow-visible sm:h-[225px] lg:h-[235px]"
-            : "h-[230px] overflow-visible sm:h-[270px] lg:h-[440px]"
+        isFooterBg
+          ? "h-full min-h-[260px] overflow-hidden"
+          : isFooter
+            ? "h-[195px] overflow-hidden sm:h-[215px]"
+            : isCompact
+              ? "h-[195px] overflow-visible sm:h-[225px] lg:h-[235px]"
+              : "h-[230px] overflow-visible sm:h-[270px] lg:h-[440px]"
       }`}
     >
       {/* Orbital Reticle & Shooting Stars Stage */}
@@ -179,22 +182,29 @@ export function FlyingAstronaut({
           animate={
             prefersReducedMotion
               ? undefined
-              : isFooter
+              : isFooterBg
                 ? {
-                    x: [-24, 22, 10, -18, -24],
-                    y: [10, -14, -6, 12, 10],
-                    rotate: [-10, 4, -2, -12, -10],
-                    scale: [0.96, 1.04, 1, 0.96, 0.96],
+                    x: [-130, 50, 110, -35, -130],
+                    y: [18, -24, 6, 24, 18],
+                    rotate: [-12, 4, -3, -14, -12],
+                    scale: [0.92, 1.05, 0.98, 0.9, 0.92],
                   }
-                : {
-                    x: [-10, 14, 6, -14, -10],
-                    y: [10, -18, -8, 12, 10],
-                    rotate: [-8, 3, -2, -10, -8],
-                    scale: [0.98, 1.03, 1, 0.97, 0.98],
-                  }
+                : isFooter
+                  ? {
+                      x: [-24, 22, 10, -18, -24],
+                      y: [10, -14, -6, 12, 10],
+                      rotate: [-10, 4, -2, -12, -10],
+                      scale: [0.96, 1.04, 1, 0.96, 0.96],
+                    }
+                  : {
+                      x: [-10, 14, 6, -14, -10],
+                      y: [10, -18, -8, 12, 10],
+                      rotate: [-8, 3, -2, -10, -8],
+                      scale: [0.98, 1.03, 1, 0.97, 0.98],
+                    }
           }
           transition={{
-            duration: isFooter ? 11 : 13,
+            duration: isFooterBg ? 18 : isFooter ? 11 : 13,
             repeat: Infinity,
             ease: "easeInOut",
           }}
@@ -206,11 +216,13 @@ export function FlyingAstronaut({
           <svg
             viewBox="0 0 310 260"
             className={`drop-shadow-[0_18px_36px_rgba(34,211,238,0.28)] ${
-              isFooter
-                ? "h-[168px] w-[202px] sm:h-[184px] sm:w-[220px]"
-                : isCompact
-                  ? "h-[170px] w-[204px] sm:h-[196px] sm:w-[235px] lg:h-[212px] lg:w-[254px]"
-                  : "h-[190px] w-[228px] sm:h-[230px] sm:w-[275px] lg:h-[310px] lg:w-[370px]"
+              isFooterBg
+                ? "h-[200px] w-[240px] sm:h-[245px] sm:w-[294px] lg:h-[270px] lg:w-[324px]"
+                : isFooter
+                  ? "h-[168px] w-[202px] sm:h-[184px] sm:w-[220px]"
+                  : isCompact
+                    ? "h-[170px] w-[204px] sm:h-[196px] sm:w-[235px] lg:h-[212px] lg:w-[254px]"
+                    : "h-[190px] w-[228px] sm:h-[230px] sm:w-[275px] lg:h-[310px] lg:w-[370px]"
             }`}
           >
             <defs>

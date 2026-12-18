@@ -7,15 +7,22 @@ import { FlyingAstronaut } from "@/components/three/FlyingAstronaut";
 export function Footer() {
   return (
     <footer className="relative mt-auto overflow-hidden border-t border-[#3B82F6]/20 bg-[#050B18]/95">
-      {/* Subtle Cosmic Horizon Glow */}
+      {/* Ambient Animated EVA Astronaut Flying in Footer Background */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-8 h-64 w-64 rounded-full bg-[#22D3EE]/10 blur-3xl"
-      />
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+      >
+        <div className="absolute -top-24 right-8 h-72 w-72 rounded-full bg-[#22D3EE]/10 blur-3xl" />
+        <div className="absolute inset-y-0 right-[-24px] flex w-full items-center justify-end opacity-35 sm:right-6 sm:w-4/5 sm:opacity-45 lg:w-3/5">
+          <FlyingAstronaut variant="footer-bg" />
+        </div>
+        {/* Readability scrim keeping footer typography crisp over orbital graphics */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#050B18]/85 via-[#050B18]/45 to-transparent" />
+      </div>
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid items-start gap-8 md:grid-cols-2 lg:grid-cols-12">
-          <div className="min-w-0 space-y-3 lg:col-span-4">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+          <div className="space-y-3 lg:col-span-2">
             <div className="flex items-center gap-3">
               <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-[#22D3EE]/45 bg-[#0E1A33] shadow-[0_0_20px_-6px_rgba(34,211,238,0.5)]">
                 <Image
@@ -45,7 +52,7 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="min-w-0 space-y-3 lg:col-span-2">
+          <div className="space-y-3">
             <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-[#F1F5F9]">
               Platform
             </h3>
@@ -78,7 +85,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="min-w-0 space-y-3 lg:col-span-3">
+          <div className="space-y-3">
             <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-[#F1F5F9]">
               Founder Contact
             </h3>
@@ -106,10 +113,6 @@ export function Footer() {
                 <span>LinkedIn · {FOUNDER_CONTENT.linkedinHandle}</span>
               </a>
             </div>
-          </div>
-
-          <div className="min-w-0 lg:col-span-3 flex items-center justify-center rounded-2xl border border-[#22D3EE]/20 bg-[#050B18]/80 p-2 backdrop-blur-sm">
-            <FlyingAstronaut variant="footer" />
           </div>
         </div>
 
