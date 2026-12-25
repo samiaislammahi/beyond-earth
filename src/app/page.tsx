@@ -136,7 +136,7 @@ export default function HomePage() {
   return (
     <div className="flex flex-col">
       {/* HERO SECTION WITH 3D EARTH, STAR FIELD & FULL-BLEED LUNAR EVA */}
-      <section className="relative flex flex-col justify-between overflow-hidden border-b border-[#3B82F6]/20 lg:min-h-[88vh]">
+      <section className="hero-viewport relative flex flex-col justify-between overflow-hidden border-b border-[#3B82F6]/20 lg:min-h-[88vh]">
         <HeroEarthCanvas />
 
         {/* Responsive Lunar Surface & Apollo 11 EVA Visual (Compact full-bleed top on mobile, full-bleed right on desktop) */}

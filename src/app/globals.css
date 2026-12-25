@@ -26,6 +26,8 @@
 html {
   background-color: #050b18;
   color: #f1f5f9;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 html.lenis,
@@ -143,6 +145,13 @@ h4,
       #000 52%,
       #000 100%
     );
+  }
+}
+
+/* Preserve desktop Hero proportions on portrait touch devices using the 1280px desktop viewport */
+@media (orientation: portrait) and (pointer: coarse) {
+  .hero-viewport {
+    min-height: min(88vh, 720px);
   }
 }
 

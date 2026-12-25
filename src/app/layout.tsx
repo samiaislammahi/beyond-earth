@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Inter, Hind_Siliguri } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
@@ -24,6 +24,11 @@ const hindSiliguri = Hind_Siliguri({
   variable: "--font-hind-siliguri",
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  width: 1280,
+  initialScale: undefined,
+};
 
 export const metadata: Metadata = {
   title: {
