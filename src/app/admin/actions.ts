@@ -1,11 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import {
-  createClient,
-  getVerifiedClaims,
-  isAdminFromClaims,
-} from "@/lib/supabase/server";
+import { getVerifiedUser, isAdminUser } from "@/lib/supabase/server";
 import { submissionReviewSchema } from "@/lib/validations";
 
 export async function reviewSubmissionAction(input: {
@@ -21,33 +17,33 @@ export async function reviewSubmissionAction(input: {
     };
   }
 
-  const claims = await getVerifiedClaims();
-  if (!claims || !isAdminFromClaims(claims)) {
+  const { supabase, user } = await getVerifiedUser();
+  if (!supabase) {
+    return { ok: false, error: "Supabase client is not configured." };
+  }
+  if (!user || !isAdminUser(user)) {
     return {
       ok: false,
       error: "Unauthorized: administrator role claim is required.",
     };
   }
 
-  const supabase = await createClient();
-  if (!supabase) {
-    return { ok: false, error: "Supabase client is not configured." };
-  }
-
-  const reviewerId = typeof claims.sub === "string" ? claims.sub : null;
-
   const { error } = await supabase
     .from("project_submissions")
     .update({
       status: parsed.data.status,
       admin_notes: parsed.data.adminNotes,
-      reviewed_by: reviewerId,
+      reviewed_by: user.id,
       reviewed_at: new Date().toISOString(),
     })
     .eq("id", parsed.data.submissionId);
 
   if (error) {
-    return { ok: false, error: error.message };
+    console.error("reviewSubmissionAction failed:", error.message);
+    return {
+      ok: false,
+      error: "Could not update submission status. Please try again.",
+    };
   }
 
   revalidatePath("/admin");

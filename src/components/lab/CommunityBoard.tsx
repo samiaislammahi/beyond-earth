@@ -186,7 +186,10 @@ export function CommunityBoard({
     setSubmitting(false);
 
     if (error) {
-      setFeedback({ type: "error", text: error.message });
+      setFeedback({
+        type: "error",
+        text: "Could not publish your post. Please verify your entries and try again.",
+      });
       return;
     }
 

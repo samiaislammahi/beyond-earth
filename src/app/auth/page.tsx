@@ -6,15 +6,12 @@ import Link from "next/link";
 import { Lock, LogOut, Mail, ShieldCheck, UserPlus } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { getSupabaseConfig } from "@/lib/supabase/config";
+import { sanitizeInternalPath } from "@/lib/validations";
 
 function AuthFormInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const nextUrl = searchParams.get("next") ?? "/virtual-lab";
-  const safeNext =
-    nextUrl.startsWith("/") && !nextUrl.startsWith("//")
-      ? nextUrl
-      : "/virtual-lab";
+  const safeNext = sanitizeInternalPath(searchParams.get("next"), "/virtual-lab");
 
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
@@ -102,11 +99,14 @@ function AuthFormInner() {
     }
 
     if (data.user && data.session) {
-      await supabase.from("profiles").upsert({
-        id: data.user.id,
-        full_name: fullName.trim() || email.split("@")[0],
-        institution: institution.trim(),
-      });
+      await supabase.from("profiles").upsert(
+        {
+          id: data.user.id,
+          full_name: (fullName.trim() || email.split("@")[0]).slice(0, 120),
+          institution: institution.trim().slice(0, 160),
+        },
+        { onConflict: "id", ignoreDuplicates: true }
+      );
       setLoading(false);
       router.push(safeNext);
       router.refresh();
@@ -274,14 +274,19 @@ function AuthFormInner() {
               </label>
 
               <label htmlFor="auth-password" className="block space-y-1 text-xs text-[#94A3B8]">
-                <span>Password * (min 6 characters)</span>
+                <span>
+                  {mode === "signup"
+                    ? "Password * (min 8 characters)"
+                    : "Password *"}
+                </span>
                 <input
                   id="auth-password"
                   name="password"
                   type="password"
                   autoComplete={mode === "signin" ? "current-password" : "new-password"}
                   required
-                  minLength={6}
+                  minLength={mode === "signup" ? 8 : 1}
+                  maxLength={128}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"

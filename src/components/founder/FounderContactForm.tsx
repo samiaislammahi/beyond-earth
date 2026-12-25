@@ -67,7 +67,7 @@ export function FounderContactForm() {
     if (error) {
       setFeedback({
         type: "error",
-        text: `Unable to send via database (${error.message}). You can email ${FOUNDER_CONTENT.email} directly below.`,
+        text: `Unable to submit your message right now. Please try again or email ${FOUNDER_CONTENT.email} directly below.`,
       });
       return;
     }

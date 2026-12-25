@@ -15,8 +15,12 @@ import { createClient } from "@/lib/supabase/client";
 import { getSupabaseConfig } from "@/lib/supabase/config";
 import {
   PROJECT_CATEGORIES,
+  isSafeHttpUrl,
+  isSafeStoragePath,
   projectSubmissionSchema,
+  sanitizeUploadFileName,
   validateUploadFile,
+  verifyFileMagicBytes,
 } from "@/lib/validations";
 
 interface SubmissionRecord {
@@ -29,9 +33,17 @@ interface SubmissionRecord {
   file_path: string | null;
   file_name: string | null;
   status: "pending" | "approved" | "rejected";
-  admin_notes: string | null;
   created_at: string;
   signedUrl?: string | null;
+}
+
+function generateUploadNonce(): string {
+  if (typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
 export function ProjectSubmissionPanel() {
@@ -65,7 +77,7 @@ export function ProjectSubmissionPanel() {
       supabase
         .from("project_submissions")
         .select(
-          "id, project_title, submitter_name, institution, category, description, file_path, file_name, status, admin_notes, created_at"
+          "id, project_title, submitter_name, institution, category, description, file_path, file_name, status, created_at"
         )
         .order("created_at", { ascending: false })
         .limit(24),
@@ -79,11 +91,14 @@ export function ProjectSubmissionPanel() {
           let signedUrl: string | null = null;
           // Signing private Storage URLs requires an authenticated session;
           // skip for anon visitors to avoid 400/403 storage API errors.
-          if (row.file_path && user?.id) {
+          if (isSafeStoragePath(row.file_path) && user?.id) {
             const { data: signed } = await supabase.storage
               .from("project-files")
               .createSignedUrl(row.file_path, 3600);
-            signedUrl = signed?.signedUrl ?? null;
+            signedUrl =
+              signed?.signedUrl && isSafeHttpUrl(signed.signedUrl)
+                ? signed.signedUrl
+                : null;
           }
           return { ...(row as SubmissionRecord), signedUrl };
         })
@@ -164,6 +179,14 @@ export function ProjectSubmissionPanel() {
       return;
     }
 
+    if (file) {
+      const magicErr = await verifyFileMagicBytes(file);
+      if (magicErr) {
+        setFeedback({ type: "error", text: magicErr });
+        return;
+      }
+    }
+
     const supabase = createClient();
     if (!supabase || !userId) {
       setFeedback({
@@ -181,8 +204,8 @@ export function ProjectSubmissionPanel() {
     let fileSizeBytes: number | null = null;
 
     if (file) {
-      const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-      const storagePath = `${userId}/${Date.now()}-${cleanName}`;
+      const cleanName = sanitizeUploadFileName(file.name);
+      const storagePath = `${userId}/${generateUploadNonce()}-${cleanName}`;
       const { error: uploadError } = await supabase.storage
         .from("project-files")
         .upload(storagePath, file, {
@@ -194,13 +217,13 @@ export function ProjectSubmissionPanel() {
         setSubmitting(false);
         setFeedback({
           type: "error",
-          text: `File upload failed: ${uploadError.message}`,
+          text: "File upload failed. Verify file format and size (PDF, PNG, JPG, or WEBP up to 10 MB) and try again.",
         });
         return;
       }
 
       filePath = storagePath;
-      fileName = file.name;
+      fileName = cleanName;
       fileMime = file.type;
       fileSizeBytes = file.size;
     }
@@ -229,7 +252,7 @@ export function ProjectSubmissionPanel() {
       }
       setFeedback({
         type: "error",
-        text: `Submission failed: ${insertError.message}`,
+        text: "Submission failed. Please verify your entries and try again.",
       });
       return;
     }

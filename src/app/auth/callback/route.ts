@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { sanitizeInternalPath } from "@/lib/validations";
 
 export async function GET(request: Request) {
-  const { searchParams, origin } = new URL(request.url);
+  const { searchParams } = new URL(request.url);
   const code = searchParams.get("code");
-  const next = searchParams.get("next") ?? "/virtual-lab";
-  const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/virtual-lab";
+  const safeNext = sanitizeInternalPath(searchParams.get("next"), "/virtual-lab");
 
   if (code) {
     const supabase = await createClient();
@@ -19,11 +19,11 @@ export async function GET(request: Request) {
           const metaName =
             typeof user.user_metadata?.full_name === "string" &&
             user.user_metadata.full_name.trim().length > 0
-              ? user.user_metadata.full_name.trim()
-              : (user.email?.split("@")[0] ?? "Researcher");
+              ? user.user_metadata.full_name.trim().slice(0, 120)
+              : (user.email?.split("@")[0] ?? "Researcher").slice(0, 120);
           const metaInstitution =
             typeof user.user_metadata?.institution === "string"
-              ? user.user_metadata.institution.trim()
+              ? user.user_metadata.institution.trim().slice(0, 160)
               : "";
           await supabase.from("profiles").upsert(
             {
@@ -34,10 +34,12 @@ export async function GET(request: Request) {
             { onConflict: "id", ignoreDuplicates: true }
           );
         }
-        return NextResponse.redirect(`${origin}${safeNext}`);
+        return NextResponse.redirect(new URL(safeNext, request.url));
       }
     }
   }
 
-  return NextResponse.redirect(`${origin}/auth?error=auth_callback_failed`);
+  return NextResponse.redirect(
+    new URL("/auth?error=auth_callback_failed", request.url)
+  );
 }

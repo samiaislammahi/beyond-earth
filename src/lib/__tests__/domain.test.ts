@@ -10,7 +10,15 @@ import {
 import {
   communityPostSchema,
   founderContactSchema,
+  isSafeHttpUrl,
+  isSafeStoragePath,
+  isValidYoutubeVideoId,
+  labObservationSchema,
   projectSubmissionSchema,
+  sanitizeInternalPath,
+  sanitizeUploadFileName,
+  validateUploadFile,
+  verifyFileMagicBytes,
 } from "../validations";
 import { ABOUT_CONTENT, HOME_CONTENT } from "@/data/about";
 import { RESEARCH_PROPOSAL, SPACESUIT_LAYERS } from "@/data/proposal";
@@ -109,6 +117,101 @@ describe("Input validation schemas", () => {
         consentToForwardNasa: true,
       }).success
     ).toBe(true);
+  });
+
+  it("rejects non-finite and out-of-range lab observation masses", () => {
+    expect(
+      labObservationSchema.safeParse({
+        experimentSlug: "coating-tradeoff",
+        substrate: "S1 · Aramid Fabric",
+        treatment: "G1 · Untreated Control",
+        w1Grams: Number.POSITIVE_INFINITY,
+        w2Grams: 4.2,
+      }).success
+    ).toBe(false);
+
+    expect(
+      labObservationSchema.safeParse({
+        experimentSlug: "coating-tradeoff",
+        substrate: "S1 · Aramid Fabric",
+        treatment: "G1 · Untreated Control",
+        w1Grams: 4.0,
+        w2Grams: 999999,
+      }).success
+    ).toBe(false);
+  });
+});
+
+describe("Security hardening helpers", () => {
+  it("blocks open redirect bypasses while preserving safe internal paths", () => {
+    expect(sanitizeInternalPath("/virtual-lab")).toBe("/virtual-lab");
+    expect(sanitizeInternalPath("/research?tab=2#layer-explorer")).toBe(
+      "/research?tab=2#layer-explorer"
+    );
+    expect(sanitizeInternalPath("//evil.com")).toBe("/virtual-lab");
+    expect(sanitizeInternalPath("/\\evil.com")).toBe("/virtual-lab");
+    expect(sanitizeInternalPath("/%5cevil.com")).toBe("/virtual-lab");
+    expect(sanitizeInternalPath("/%2f%2fevil.com")).toBe("/virtual-lab");
+    expect(sanitizeInternalPath("https://evil.com")).toBe("/virtual-lab");
+    expect(sanitizeInternalPath("javascript:alert(1)")).toBe("/virtual-lab");
+    expect(sanitizeInternalPath("/admin\r\nSet-Cookie: a=1")).toBe("/virtual-lab");
+    expect(sanitizeInternalPath(null)).toBe("/virtual-lab");
+  });
+
+  it("validates YouTube IDs, URLs, and storage paths strictly", () => {
+    expect(isValidYoutubeVideoId("VRpHuznm0j0")).toBe(true);
+    expect(isValidYoutubeVideoId("reuwxxFVM1c?autoplay=1")).toBe(false);
+    expect(isValidYoutubeVideoId("../../embed/bad")).toBe(false);
+
+    expect(isSafeHttpUrl("https://www.youtube.com/watch?v=VRpHuznm0j0")).toBe(true);
+    expect(isSafeHttpUrl("javascript:alert(1)")).toBe(false);
+    expect(isSafeHttpUrl("data:text/html,<script>alert(1)</script>")).toBe(false);
+
+    expect(isSafeStoragePath("user-123/abc-report.pdf")).toBe(true);
+    expect(isSafeStoragePath("../secret.pdf")).toBe(false);
+    expect(isSafeStoragePath("/etc/passwd")).toBe(false);
+    expect(isSafeStoragePath("user-123\\evil.pdf")).toBe(false);
+  });
+
+  it("sanitizes upload filenames and rejects empty, mismatched, or spoofed files", async () => {
+    expect(sanitizeUploadFileName("../../evil<script>.pdf")).toBe("_._evil_script_.pdf");
+    expect(sanitizeUploadFileName("...hidden.png")).toBe("hidden.png");
+
+    const emptyPdf = new File([], "empty.pdf", { type: "application/pdf" });
+    expect(validateUploadFile(emptyPdf)).toMatch(/empty/i);
+
+    const mismatched = new File(["hello"], "evil.html", { type: "image/png" });
+    expect(validateUploadFile(mismatched)).toMatch(/extension/i);
+
+    const validPdf = new File([new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d, 0x31])], "report.pdf", {
+      type: "application/pdf",
+    });
+    expect(validateUploadFile(validPdf)).toBeNull();
+    expect(await verifyFileMagicBytes(validPdf)).toBeNull();
+
+    const spoofedPng = new File(["<svg onload=alert(1)>"], "fake.png", {
+      type: "image/png",
+    });
+    expect(validateUploadFile(spoofedPng)).toBeNull();
+    expect(await verifyFileMagicBytes(spoofedPng)).toMatch(/not a valid PNG/i);
+
+    const validPng = new File(
+      [new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00])],
+      "chart.png",
+      { type: "image/png" }
+    );
+    expect(await verifyFileMagicBytes(validPng)).toBeNull();
+
+    const validWebp = new File(
+      [
+        new Uint8Array([
+          0x52, 0x49, 0x46, 0x46, 0x24, 0x00, 0x00, 0x00, 0x57, 0x45, 0x42, 0x50,
+        ]),
+      ],
+      "photo.webp",
+      { type: "image/webp" }
+    );
+    expect(await verifyFileMagicBytes(validWebp)).toBeNull();
   });
 });
 

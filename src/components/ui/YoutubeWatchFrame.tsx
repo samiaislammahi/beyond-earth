@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ExternalLink, Play, VolumeX } from "lucide-react";
+import { isSafeHttpUrl, isValidYoutubeVideoId } from "@/lib/validations";
 
 interface YoutubeWatchFrameProps {
   videoId: string;
@@ -64,10 +65,14 @@ export function YoutubeWatchFrame({
     return () => observer.disconnect();
   }, []);
 
-  const shouldMountIframe = inView || userActivated;
+  const hasValidVideoId = isValidYoutubeVideoId(videoId);
+  const safeWatchUrl = isSafeHttpUrl(watchUrl) ? watchUrl : "https://www.youtube.com";
+  const shouldMountIframe = hasValidVideoId && (inView || userActivated);
   // Muted ambient autoplay (mute=1 ensures ZERO autoplay with sound) when motion is allowed
   const autoplayParam = !reducedMotion || userActivated ? "1" : "0";
-  const embedSrc = `https://www.youtube.com/embed/${videoId}?autoplay=${autoplayParam}&mute=1&loop=1&playlist=${videoId}&rel=0&modestbranding=1&playsinline=1`;
+  const embedSrc = hasValidVideoId
+    ? `https://www.youtube.com/embed/${videoId}?autoplay=${autoplayParam}&mute=1&loop=1&playlist=${videoId}&rel=0&modestbranding=1&playsinline=1`
+    : "";
 
   return (
     <div ref={containerRef} className="space-y-4">
@@ -113,7 +118,7 @@ export function YoutubeWatchFrame({
           <span className="text-[#94A3B8]">{badgeText}</span>
         </div>
         <a
-          href={watchUrl}
+          href={safeWatchUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 text-xs font-medium text-[#22D3EE] hover:text-[#F1F5F9] transition-colors"

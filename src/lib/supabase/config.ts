@@ -15,7 +15,15 @@ export function getSupabaseConfig(): SupabasePublicConfig {
   if (url) {
     try {
       const parsed = new URL(url);
-      validUrl = parsed.protocol === "https:" || parsed.protocol === "http:";
+      const isLocalLoopback =
+        parsed.hostname === "localhost" ||
+        parsed.hostname === "127.0.0.1" ||
+        parsed.hostname === "[::1]";
+      validUrl =
+        parsed.protocol === "https:" ||
+        (parsed.protocol === "http:" &&
+          isLocalLoopback &&
+          process.env.NODE_ENV !== "production");
     } catch {
       validUrl = false;
     }

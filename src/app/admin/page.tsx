@@ -2,11 +2,8 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
-import {
-  createClient,
-  getVerifiedClaims,
-  isAdminFromClaims,
-} from "@/lib/supabase/server";
+import { getVerifiedUser, isAdminUser } from "@/lib/supabase/server";
+import { isSafeHttpUrl, isSafeStoragePath } from "@/lib/validations";
 import {
   AdminReviewPanel,
   type AdminSubmissionItem,
@@ -19,9 +16,9 @@ export const metadata: Metadata = {
 };
 
 async function AdminQueueContent() {
-  const claims = await getVerifiedClaims();
+  const { supabase, user } = await getVerifiedUser();
 
-  if (!claims) {
+  if (!user) {
     return (
       <div className="glass-card rounded-2xl p-8 text-center space-y-4">
         <p className="font-display text-xl font-bold text-[#F1F5F9]">
@@ -42,7 +39,7 @@ async function AdminQueueContent() {
     );
   }
 
-  if (!isAdminFromClaims(claims)) {
+  if (!isAdminUser(user)) {
     return (
       <div className="glass-card rounded-2xl p-8 text-center space-y-3">
         <p className="font-display text-xl font-bold text-[#F1F5F9]">
@@ -55,7 +52,6 @@ async function AdminQueueContent() {
     );
   }
 
-  const supabase = await createClient();
   const { data } = supabase
     ? await supabase
         .from("project_submissions")
@@ -69,11 +65,14 @@ async function AdminQueueContent() {
   const enrichedItems: AdminSubmissionItem[] = await Promise.all(
     (data ?? []).map(async (row) => {
       let signedUrl: string | null = null;
-      if (supabase && row.file_path) {
+      if (supabase && isSafeStoragePath(row.file_path)) {
         const { data: signed } = await supabase.storage
           .from("project-files")
           .createSignedUrl(row.file_path, 3600);
-        signedUrl = signed?.signedUrl ?? null;
+        signedUrl =
+          signed?.signedUrl && isSafeHttpUrl(signed.signedUrl)
+            ? signed.signedUrl
+            : null;
       }
       return {
         ...(row as AdminSubmissionItem),

@@ -46,3 +46,25 @@ export function isAdminFromClaims(
   const appMeta = claims.app_metadata as Record<string, unknown> | undefined;
   return appMeta?.role === "admin";
 }
+
+/**
+ * Fetches the live user record from Supabase Auth for privileged admin routes
+ * and server actions so revoked, deleted, or demoted accounts fail immediately
+ * instead of waiting for cached JWT expiration.
+ */
+export async function getVerifiedUser() {
+  const supabase = await createClient();
+  if (!supabase) return { supabase: null, user: null };
+
+  const { data, error } = await supabase.auth.getUser();
+  if (error || !data.user) {
+    return { supabase, user: null };
+  }
+  return { supabase, user: data.user };
+}
+
+export function isAdminUser(
+  user: { app_metadata?: Record<string, unknown> } | null | undefined
+): boolean {
+  return user?.app_metadata?.role === "admin";
+}

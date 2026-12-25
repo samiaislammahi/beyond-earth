@@ -131,7 +131,7 @@ export function CoatingExperimentZone() {
           .delete()
           .eq("id", entry.id);
         if (error) {
-          setObsFeedback(`Could not delete row: ${error.message}`);
+          setObsFeedback("Could not delete observation row. Please try again.");
           return;
         }
       }
@@ -182,7 +182,7 @@ export function CoatingExperimentZone() {
         .single();
 
       if (error) {
-        setObsFeedback(`Could not save to database: ${error.message}`);
+        setObsFeedback("Could not save observation to database. Please try again.");
         return;
       }
 
