@@ -307,19 +307,11 @@ export function ProjectSubmissionPanel() {
       {!supabaseConfigured ? (
         <div className="rounded-xl border border-[#3B82F6]/30 bg-[#050B18]/80 p-5 text-sm text-[#94A3B8] space-y-2">
           <p className="font-semibold text-[#F1F5F9]">
-            Supabase Connection Needed for Live File Uploads &amp; Approvals
+            Submissions Temporarily Unavailable
           </p>
           <p>
-            Configure <code className="text-[#22D3EE]">NEXT_PUBLIC_SUPABASE_URL</code>{" "}
-            and{" "}
-            <code className="text-[#22D3EE]">
-              NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
-            </code>{" "}
-            in <code className="text-[#22D3EE]">.env.local</code> and apply{" "}
-            <code className="text-[#22D3EE]">
-              supabase/migrations/001_initial_schema.sql
-            </code>{" "}
-            to enable student project uploads and admin moderation.
+            Research project uploads and review submissions are currently
+            offline. Please check back later.
           </p>
         </div>
       ) : !userId ? (

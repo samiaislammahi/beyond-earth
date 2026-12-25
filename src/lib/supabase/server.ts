@@ -28,25 +28,6 @@ export async function createClient() {
   });
 }
 
-export async function getVerifiedClaims() {
-  const supabase = await createClient();
-  if (!supabase) return null;
-
-  const { data, error } = await supabase.auth.getClaims();
-  if (error || !data?.claims) {
-    return null;
-  }
-  return data.claims;
-}
-
-export function isAdminFromClaims(
-  claims: Record<string, unknown> | null | undefined
-): boolean {
-  if (!claims) return false;
-  const appMeta = claims.app_metadata as Record<string, unknown> | undefined;
-  return appMeta?.role === "admin";
-}
-
 /**
  * Fetches the live user record from Supabase Auth for privileged admin routes
  * and server actions so revoked, deleted, or demoted accounts fail immediately

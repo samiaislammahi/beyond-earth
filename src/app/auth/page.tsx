@@ -55,7 +55,7 @@ function AuthFormInner() {
     if (!supabase) {
       setMessage({
         type: "error",
-        text: "Supabase environment variables are not configured yet.",
+        text: "Authentication is temporarily unavailable. Please try again later.",
       });
       return;
     }
@@ -151,19 +151,13 @@ function AuthFormInner() {
         </div>
 
         {!supabaseConfigured ? (
-          <div className="rounded-2xl border border-[#3B82F6]/30 bg-[#050B18]/85 p-5 space-y-3 text-xs sm:text-sm text-[#94A3B8]">
+          <div className="rounded-2xl border border-[#3B82F6]/30 bg-[#050B18]/85 p-5 space-y-2 text-xs sm:text-sm text-[#94A3B8]">
             <p className="font-semibold text-[#F1F5F9]">
-              Supabase Setup Pending
+              Service Temporarily Unavailable
             </p>
             <p>
-              To activate user authentication, database storage, and file
-              uploads, add your Supabase project URL and publishable key into{" "}
-              <code className="text-[#22D3EE]">.env.local</code> (see{" "}
-              <code className="text-[#22D3EE]">.env.local.example</code>) and run{" "}
-              <code className="text-[#22D3EE]">
-                supabase/migrations/001_initial_schema.sql
-              </code>
-              .
+              Research account authentication is currently offline. Please try
+              again later.
             </p>
           </div>
         ) : currentUserEmail ? (

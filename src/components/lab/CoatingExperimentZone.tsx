@@ -21,7 +21,6 @@ import {
 } from "@/lib/calculations";
 import { LAB_PROTOCOLS } from "@/data/learning-lab";
 import { createClient } from "@/lib/supabase/client";
-import { getSupabaseConfig } from "@/lib/supabase/config";
 import { labObservationSchema } from "@/lib/validations";
 
 interface ObservationEntry {
@@ -67,8 +66,6 @@ export function CoatingExperimentZone() {
 
   // Active real lab protocol tab
   const [activeProtocolId, setActiveProtocolId] = useState(LAB_PROTOCOLS[0].id);
-
-  const supabaseConfigured = getSupabaseConfig().configured;
 
   useEffect(() => {
     const supabase = createClient();
@@ -215,9 +212,7 @@ export function CoatingExperimentZone() {
         ...prev,
       ]);
       setObsFeedback(
-        supabaseConfigured
-          ? "Logged in current session (sign in to save permanently to Supabase)."
-          : "Logged in session preview table."
+        "Recorded in this session. Sign in to save observations permanently to your lab notebook."
       );
     }
     setObsNotes("");

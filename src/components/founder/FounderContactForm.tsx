@@ -40,7 +40,6 @@ export function FounderContactForm() {
 
     const supabase = createClient();
     if (!supabase) {
-      // Fallback: open pre-filled email if Supabase env isn't configured yet
       const mailto = `mailto:${FOUNDER_CONTENT.email}?subject=${encodeURIComponent(
         parsed.data.subject
       )}&body=${encodeURIComponent(
@@ -49,7 +48,7 @@ export function FounderContactForm() {
       window.location.href = mailto;
       setFeedback({
         type: "success",
-        text: "Opening your email client addressed directly to samiaislam6770@gmail.com.",
+        text: `Opening your email client addressed directly to ${FOUNDER_CONTENT.email}.`,
       });
       return;
     }

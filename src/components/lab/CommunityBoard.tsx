@@ -246,8 +246,8 @@ export function CommunityBoard({
         </div>
       ) : !supabaseConfigured ? (
         <div className="rounded-xl border border-[#3B82F6]/25 bg-[#050B18]/80 p-4 text-xs sm:text-sm text-[#94A3B8]">
-          Connect Supabase in <code className="text-[#22D3EE]">.env.local</code>{" "}
-          to activate live community Q&A and collaboration threads.
+          Community Q&amp;A and collaboration threads are temporarily
+          unavailable. Please check back later.
         </div>
       ) : !userId ? (
         <div className="flex flex-col gap-3 rounded-xl border border-[#22D3EE]/30 bg-[#050B18]/80 p-4 sm:flex-row sm:items-center sm:justify-between">

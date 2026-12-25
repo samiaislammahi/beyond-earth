@@ -31,9 +31,8 @@ Founded by **Samia Islam Mahi** (B.Sc. Textile Engineering Student, Jhenaidah Te
    cp .env.local.example .env.local
    ```
    Fill in `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
-3. Apply the Supabase database & storage schema in `supabase/migrations/001_initial_schema.sql` using the Supabase SQL Editor or CLI.
-4. *(Optional)* Add Samia Islam Mahi's portrait photograph at `public/images/founder.jpg`.
-5. Run checks and start the app:
+3. Apply the Supabase database & storage migrations (`supabase/migrations/001_initial_schema.sql`, followed by `supabase/migrations/002_security_hardening.sql`) using the Supabase SQL Editor or CLI.
+4. Run checks and start the app:
    ```bash
    npm test
    npm run lint
